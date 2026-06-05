@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>電眼媒體 — 假新聞終結者</title>
+<title>電眼媒體 — 假新聞終結者 (大升級版)</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#000;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:8px 0}
-  /* 修正：將 width:680px 改為 width:100% 搭配 max-width:680px，實現行動端/不同解析度螢幕的自適應縮放 */
+  /* 響應式佈局：主遊戲容器自適應螢幕 */
   #gc{width:100%;max-width:680px;background:#05050f;border:3px solid #00f0ff;box-shadow:0 0 0 1px #000,0 0 30px #00f0ff44;font-family:'Press Start 2P',monospace;position:relative;overflow:hidden;user-select:none}
   canvas{display:block;width:100%;image-rendering:pixelated}
   #ui{position:absolute;top:0;left:0;width:100%;padding:8px 12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
   .stat{color:#00f0ff;font-size:9px;line-height:2;text-shadow:0 0 4px #00f0ff}
   #rep-bar{width:110px;height:10px;background:#1a1a2e;border:1px solid #00f0ff;margin-top:3px}
   #rep-fill{height:100%;background:#0f0;transition:width 0.3s;box-shadow:0 0 4px #0f0}
-  #overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(0,0,10,0.93);z-index:30}
-  #overlay h2{color:#00f0ff;font-size:13px;text-align:center;text-shadow:0 0 8px #00f0ff;line-height:2.2}
-  #overlay p{color:#aaa;font-size:7.5px;text-align:center;line-height:2.4;max-width:82%}
-  .obtn{background:transparent;border:2px solid #00f0ff;color:#00f0ff;font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 22px;cursor:pointer;text-shadow:0 0 4px #00f0ff;transition:all 0.2s;letter-spacing:1px}
+  #overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(0,0,10,0.93);z-index:30}
+  #overlay h2{color:#00f0ff;font-size:12px;text-align:center;text-shadow:0 0 8px #00f0ff;line-height:2}
+  #overlay p{color:#aaa;font-size:7px;text-align:left;line-height:2.2;max-width:85%}
+  .obtn{background:transparent;border:2px solid #00f0ff;color:#00f0ff;font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 22px;cursor:pointer;text-shadow:0 0 4px #00f0ff;transition:all 0.2s;letter-spacing:1px;margin-top:8px}
   .obtn:hover{background:#00f0ff22;box-shadow:0 0 12px #00f0ff66}
   #judge-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#06050f;border:2px solid #ff0090;padding:16px 20px;display:none;flex-direction:column;gap:10px;min-width:360px;z-index:20;box-shadow:0 0 30px #ff009066}
   #judge-panel h3{color:#ff0090;font-size:9px;text-align:center;margin-bottom:2px;text-shadow:0 0 6px #ff0090;letter-spacing:1px}
@@ -33,8 +33,10 @@
 <div id="gc">
   <canvas id="c" width="680" height="400"></canvas>
   <div id="ui">
-    <div class="stat">分數: <span id="sc">0</span></div>
-    <div class="stat" style="text-align:center;position:absolute;left:50%;transform:translateX(-50%)">LV.<span id="lvdisp">1</span></div>
+    <div class="stat">分數: <span id="sc">0</span><br>粉絲: <span id="focnt">0</span></div>
+    <div class="stat" style="text-align:center;position:absolute;left:50%;transform:translateX(-50%)">
+      <span id="phasedisp">闢謠階段</span><br>時間: <span id="timedisp">60</span>s
+    </div>
     <div class="stat" style="text-align:right">
       公信力 <div id="rep-bar"><div id="rep-fill"></div></div>
     </div>
@@ -50,11 +52,20 @@
     <button class="jopt" data-idx="3">🛡 公關 — 黑公關 / 惡意競爭</button>
   </div>
   <div id="overlay">
-    <h2>電眼媒體<br>假新聞終結者</h2>
-    <p>A / D 或 ← → 移動　空白鍵跳躍<br>對假新聞按住滑鼠左鍵蓄力<br>判讀正確後狂點滑鼠爆擊！<br>⚠ 真實訊息絕對不可攻擊！<br><br>👗 LINE綠玉姐　🟦 FB藍寶太太　⚫ Threads潮男</p>
+    <h2>電眼媒體 — 假新聞終結者 (大升級)</h2>
+    <p>
+      🎮 <b>基本操作：</b><br>
+      • 移動：A/D 或 ←/→ 鍵 | 跳躍：空白鍵<br>
+      • <b>注入事實查核：</b>對網民或字卡「按住滑鼠左鍵」<b>確實蓄力 1.5 秒</b>。瞄準真實資訊時，只要在 1.5 秒內放開就不會受罰！<br>
+      • <b>大型闢謠現場：</b>介入內容農場拉鋸戰，<b>瘋狂連點左鍵</b>將其擊飛！<br>
+      • <b>認知作戰避雷：</b>小心「陰謀論者」，其邏輯謬誤彈會使你暈眩！<br>
+      • <b>終極Boss：</b>60秒後迎戰「萬人長輩Line群組」，限時30秒手速大挑戰！<br>
+      • <b>多元結局：</b>依據查核成果、洗腦次數，將導向四種不同命運。
+    </p>
     <button class="obtn" id="startBtn">▶ 開始遊戲</button>
   </div>
 </div>
+
 <script>
 /* ═══════════════════════════════════════════════
    WEB AUDIO API — PIXEL SFX
@@ -63,128 +74,217 @@ const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let ac = null;
 function getAC(){if(!ac)ac=new AudioCtx();if(ac.state==='suspended')ac.resume();return ac;}
 function playTone(freq,type,duration,gain=0.3,delay=0){
-  const a=getAC(),o=a.createOscillator(),g=a.createGain();
-  o.connect(g);g.connect(a.destination);
-  o.type=type;o.frequency.setValueAtTime(freq,a.currentTime+delay);
-  g.gain.setValueAtTime(0,a.currentTime+delay);
-  g.gain.linearRampToValueAtTime(gain,a.currentTime+delay+0.01);
-  g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+delay+duration);
-  o.start(a.currentTime+delay);o.stop(a.currentTime+delay+duration+0.01);
+  try {
+    const a=getAC(),o=a.createOscillator(),g=a.createGain();
+    o.connect(g);g.connect(a.destination);
+    o.type=type;o.frequency.setValueAtTime(freq,a.currentTime+delay);
+    g.gain.setValueAtTime(0,a.currentTime+delay);
+    g.gain.linearRampToValueAtTime(gain,a.currentTime+delay+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+delay+duration);
+    o.start(a.currentTime+delay);o.stop(a.currentTime+delay+duration+0.01);
+  } catch(e) {}
 }
-function sfxLoad(){[261,329,392,523].forEach((f,i)=>playTone(f,'square',0.12,0.25,i*0.08));}
+function sfxLoad(){[261,329,392,523].forEach((f,i)=>playTone(f,'square',0.12,0.2,i*0.08));}
 function sfxCorrect(){
-  playTone(523,'square',0.08,0.3,0);playTone(659,'square',0.08,0.3,0.1);
-  playTone(784,'square',0.10,0.35,0.2);playTone(1047,'square',0.12,0.3,0.32);
+  playTone(523,'square',0.08,0.25,0);playTone(659,'square',0.08,0.25,0.08);
+  playTone(784,'square',0.10,0.3,0.16);playTone(1047,'square',0.12,0.25,0.24);
 }
 function sfxWrong(){
-  playTone(220,'sawtooth',0.15,0.4,0);playTone(180,'sawtooth',0.15,0.35,0.12);
-  playTone(140,'sawtooth',0.18,0.3,0.24);
+  playTone(220,'sawtooth',0.15,0.35,0);playTone(180,'sawtooth',0.15,0.3,0.1);
+  playTone(140,'sawtooth',0.18,0.25,0.2);
 }
 function sfxLevelUp(){
-  [523,659,784,1047,784,1047,1175,1047].forEach((f,i)=>playTone(f,'square',0.1,0.28,i*0.07));
-  playTone(1319,'square',0.3,0.4,8*0.07);
+  [523,659,784,1047,784,1047,1175,1047].forEach((f,i)=>playTone(f,'square',0.08,0.2,i*0.06));
+  playTone(1319,'square',0.25,0.3,8*0.06);
 }
 function sfxCountdown(n){
-  if(n>1){playTone(880,'square',0.05,0.4,0);playTone(660,'square',0.04,0.2,0.06);}
-  else{playTone(1200,'square',0.06,0.5,0);playTone(900,'square',0.06,0.4,0.08);
-       playTone(1200,'square',0.06,0.5,0.16);playTone(900,'square',0.06,0.4,0.24);}
+  if(n>1){playTone(880,'square',0.05,0.3,0);playTone(660,'square',0.04,0.15,0.05);}
+  else{playTone(1200,'square',0.06,0.4,0);playTone(900,'square',0.06,0.3,0.08);
+       playTone(1200,'square',0.06,0.4,0.16);playTone(900,'square',0.06,0.3,0.24);}
 }
 function sfxCharge(){
   const a=getAC(),o=a.createOscillator(),g=a.createGain();
   o.connect(g);g.connect(a.destination);o.type='sawtooth';
   o.frequency.setValueAtTime(100,a.currentTime);
   o.frequency.linearRampToValueAtTime(800,a.currentTime+0.4);
-  g.gain.setValueAtTime(0.15,a.currentTime);
+  g.gain.setValueAtTime(0.12,a.currentTime);
   g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.4);
   o.start();o.stop(a.currentTime+0.42);
 }
 function sfxBlast(){
-  const a=getAC(),buf=a.createBuffer(1,a.sampleRate*0.3,a.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
-  const src=a.createBufferSource(),g=a.createGain();
-  g.gain.setValueAtTime(0.4,a.currentTime);
-  src.buffer=buf;src.connect(g);g.connect(a.destination);src.start();src.stop(a.currentTime+0.3);
+  try {
+    const a=getAC(),buf=a.createBuffer(1,a.sampleRate*0.25,a.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const src=a.createBufferSource(),g=a.createGain();
+    g.gain.setValueAtTime(0.3,a.currentTime);
+    src.buffer=buf;src.connect(g);g.connect(a.destination);src.start();src.stop(a.currentTime+0.25);
+  } catch(e) {}
 }
 function sfxJump(){
-  playTone(300,'square',0.06,0.2,0);playTone(500,'square',0.05,0.15,0.05);
+  playTone(300,'square',0.06,0.15,0);playTone(500,'square',0.05,0.12,0.04);
 }
+function sfxTugClick(){
+  playTone(700,'sine',0.04,0.2);
+}
+function sfxHit(){
+  playTone(150,'sawtooth',0.2,0.35);
+}
+
 /* ═══════════════════════════════════════════════
-   NEWS DATA — 台灣話題，無 CP
+   NEWS DATA (MCQ 題庫)
    ═══════════════════════════════════════════════ */
-// platform: 0=LINE, 1=FB, 2=Threads
 const NEWS = [
-  // ── LINE ──
   {txt:'震驚！林志玲\n遭爆離婚！？\n日籍老公外遇曝光',ans:1,real:false,platform:0,badge:'👁 標題黨',badgeCol:'#22aa44',cardCol:'#001a08'},
-  {txt:'徐若瑄親愛的！\n轉發這則有好運\n一百人收到發財',ans:1,real:false,platform:0,badge:'👁 農場騙轉發',badgeCol:'#22aa44',cardCol:'#001a08'},
   {txt:'【投資秘訣】張惠妹\n力推的神秘股票\n加LINE馬上致富',ans:0,real:false,platform:0,badge:'💰 投資詐騙',badgeCol:'#116622',cardCol:'#001505'},
-  {txt:'警告！明天起\n自來水管加氯量\n超標快囤水！',ans:1,real:false,platform:0,badge:'👁 恐慌謠言',badgeCol:'#22aa44',cardCol:'#001a08'},
   {txt:'林志玲確認\n出席台北演唱會\n票務今日開放',ans:-1,real:true,platform:0,badge:'✅ 真實',badgeCol:'#00bb55',cardCol:'#001a08'},
-  {txt:'長輩圖：吃這個\n可以治百病！\n快轉發給家人',ans:0,real:false,platform:0,badge:'💰 健康詐騙',badgeCol:'#116622',cardCol:'#001505'},
-  // ── FACEBOOK ──
   {txt:'藍寶快訊：陳時中\n被爆料私下貪污！\n獨家帳單照片流出',ans:2,real:false,platform:1,badge:'🗳 政治抹黑',badgeCol:'#1155cc',cardCol:'#000a20'},
-  {txt:'爆料！蔡英文\n秘密出訪美國\n媒體全被封鎖！',ans:2,real:false,platform:1,badge:'🗳 帶風向',badgeCol:'#1155cc',cardCol:'#000a20'},
   {txt:'黃子佼事件最新\n法院裁定日期\n確定12月宣判',ans:-1,real:true,platform:1,badge:'✅ 真實',badgeCol:'#00bb55',cardCol:'#000a20'},
-  {txt:'珠寶專欄廣告：\n柯以柔推薦黃金\n保值跌破眼鏡折扣',ans:0,real:false,platform:1,badge:'💰 名人蹭廣告',badgeCol:'#224499',cardCol:'#00081a'},
-  {txt:'侯友宜市長出席\n新北市防災演習\n完成指揮協調',ans:-1,real:true,platform:1,badge:'✅ 真實',badgeCol:'#00bb55',cardCol:'#000a20'},
   {txt:'黑公關：競選對手\n的前助理爆料內幕\n你沒看到的真相',ans:3,real:false,platform:1,badge:'🛡 黑公關操作',badgeCol:'#335599',cardCol:'#000a1a'},
-  // ── THREADS ──
   {txt:'熱搜：鬼鬼吳映潔\n被爆靠關係出道\n業配都是黑幕錢',ans:3,real:false,platform:2,badge:'🛡 惡意競爭',badgeCol:'#555555',cardCol:'#101010'},
-  {txt:'爆：盧廣仲\n台北演唱會遭舉報\n現場混亂一片',ans:1,real:false,platform:2,badge:'👁 誇大標題',badgeCol:'#666666',cardCol:'#0d0d0d'},
-  {txt:'炎亞綸發文\n關心當年事件\n提倡社群自律',ans:-1,real:true,platform:2,badge:'✅ 真實',badgeCol:'#00bb55',cardCol:'#0d0d0d'},
   {txt:'限時3小時！\nMr.6推薦的App\n點此下載超稀有功能',ans:0,real:false,platform:2,badge:'💰 飢餓行銷',badgeCol:'#444444',cardCol:'#0a0a0a'},
   {txt:'文化部新政策\n短影音平台需\n標示AI合成內容',ans:-1,real:true,platform:2,badge:'✅ 真實',badgeCol:'#00bb55',cardCol:'#0d0d0d'},
-  {txt:'爆卦！某知名\nYoutuber被抓包\n抄襲國外頻道',ans:1,real:false,platform:2,badge:'👁 農場點擊',badgeCol:'#555555',cardCol:'#101010'},
 ];
+
 /* ═══════════════════════════════════════════════
-   ENGINE
+   GAME ENGINE STATE
    ═══════════════════════════════════════════════ */
 const canvas=document.getElementById('c');
 const ctx=canvas.getContext('2d');
 const W=680,H=400;
 canvas.width=W;canvas.height=H;
 const GROUND=H-90;
-const GRAVITY=0.55,JUMP=-12,SPEED=3.5;
+const GRAVITY=0.55,JUMP=-12,SPEED=3.8;
+
 const state={
-  phase:'menu',score:0,rep:100,
+  phase:'menu', // 'menu', 'playing', 'boss', 'tugofwar', 'gameover'
+  ending:'',    // 'clear', 'normal', 'brainwash', 'deepfake'
+  score:0,rep:100,
   px:80,py:GROUND,pvx:0,pvy:0,ponGround:true,
   pdir:1,ptick:0,
+  
+  // 蓄力事實查核 (修復誤觸，必須長按 1.5 秒)
   charging:false,chargeTarget:null,chargeAmt:0,
+  
+  // 答題與爆擊
   judging:false,judgeTarget:null,
   blasting:false,blastTarget:null,blastClicks:0,blastTimer:0,
+  
+  // 狀態與限制
   stunned:false,stunTimer:0,
-  particles:[],keys:{},mouseDown:false,mx:0,my:0,
-  enemies:[],spawnTimer:80,lvl:1,scroll:0
+  history:[], // 追隨粉絲貪食蛇歷史軌跡
+  followers:0, // 清醒粉絲數量
+  
+  // 關卡計時器 (60秒一般關卡)
+  gameTimer:60 * 60,
+  lvl:1,
+  
+  // Boss 關卡 (萬人長輩群組)
+  bossHp:100,maxBossHp:100,
+  bossTimer:30 * 60, // 30秒限時 Boss 戰
+  
+  // 認知作戰計數器 (用於多元結局)
+  brainwashCount:0,
+  deepfakeCount:0,
+  
+  // 闢謠拉鋸戰 (Tug of War)
+  tugTarget:null,
+  tugProgress:50, // 0-100
+  
+  netizens:[], // 存活實體：網民、內容農場、陰謀論者、字卡
+  projectiles:[], // 飛行的邏輯謬誤/事實數據
+  particles:[],
+  keys:{},mouseDown:false,mx:0,my:0,scroll:0
 };
-function spawnEnemy(){
-  const t=NEWS[Math.floor(Math.random()*NEWS.length)];
-  const spd=0.65+state.lvl*0.22+Math.random()*0.4;
-  state.enemies.push({
-    x:W+10,y:GROUND-80,
-    w:210,h:80,
-    txt:t.txt,ans:t.ans,real:t.real,platform:t.platform,
-    badge:t.badge,badgeCol:t.badgeCol,cardCol:t.cardCol,
-    speed:spd,hp:1,captured:false,flash:0,
-    glow:Math.random()*Math.PI*2
-  });
+
+// 平台NPC風格配色
+const NPC_STYLE=[
+  {bodyCol:'#0d6e2a',accentCol:'#2ecc52',skinCol:'#f5c896',hairCol:'#3a1a00',shoeCol:'#1a4d10',labelCol:'#2ecc52',eyeCol:'#2ecc52'}, // LINE
+  {bodyCol:'#0a2a8c',accentCol:'#4488ff',skinCol:'#f8d5a0',hairCol:'#2a1a00',shoeCol:'#071855',labelCol:'#4488ff',eyeCol:'#4488ff'}, // FB
+  {bodyCol:'#1a1a1a',accentCol:'#aaaaaa',skinCol:'#f0c888',hairCol:'#111111',shoeCol:'#111111',labelCol:'#cccccc',eyeCol:'#cccccc'}, // Threads
+];
+
+/* ═══════════════════════════════════════════════
+   SPAWN LOGIC
+   ═══════════════════════════════════════════════ */
+let spawnTimer=60;
+function spawnEntity(){
+  if(state.phase!=='playing')return;
+  const rand=Math.random();
+  if(rand<0.4){
+    // 1. 中立網民
+    state.netizens.push({
+      id:Math.random(),
+      type:'netizen',
+      x:W+10,y:GROUND-30,w:20,h:32,
+      speed:0.8+Math.random()*0.5,
+      sanity:30+Math.random()*30, // 理智值
+      state:'neutral', // 'neutral' or 'saved'
+      bob:Math.random()*Math.PI*2,
+      badgeCol:'#888888'
+    });
+  } else if(rand<0.6){
+    // 2. 內容農場
+    state.netizens.push({
+      id:Math.random(),
+      type:'farm',
+      x:W+10,y:GROUND-34,w:26,h:36,
+      speed:1.1,
+      targetX:250+Math.random()*200,
+      shootTimer:50,
+      badgeCol:'#ff0090'
+    });
+  } else if(rand<0.75){
+    // 3. 陰謀論狂熱者 (地雷角色)
+    state.netizens.push({
+      id:Math.random(),
+      type:'troll',
+      x:W+10,y:GROUND-30,w:22,h:32,
+      speed:0.6+Math.random()*0.3,
+      shootTimer:80,
+      badgeCol:'#ff0000',
+      glitch:0
+    });
+  } else {
+    // 4. 假新聞/真新聞字卡
+    const t=NEWS[Math.floor(Math.random()*NEWS.length)];
+    const isDeepfake = !t.real && Math.random() < 0.35; // 35% 機率生成 Deepfake 偽裝卡
+    state.netizens.push({
+      id:Math.random(),
+      type:'card',
+      x:W+10,y:GROUND-75,w:190,h:75,
+      txt:t.txt,ans:t.ans,real:t.real,platform:t.platform,
+      badge:isDeepfake ? '✅ 真實資訊' : t.badge, // Deepfake 偽裝成真實資訊
+      badgeCol:isDeepfake ? '#00bb55' : t.badgeCol,
+      cardCol:t.cardCol,
+      isDeepfake:isDeepfake,
+      speed:0.8+state.lvl*0.25+Math.random()*0.3,
+      flash:0,glow:Math.random()*Math.PI*2
+    });
+  }
 }
+
 function flashBg(col,dur){
   const el=document.getElementById('blast-flash');
   el.style.background=col;el.style.opacity='0.35';
   setTimeout(()=>el.style.opacity='0',dur);
 }
+
 function showMsg(txt,col,dur=1300){
   const el=document.getElementById('msg');
   el.textContent=txt;el.style.color=col;el.style.opacity='1';
   clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity='0',dur);
 }
+
 function penalize(msg){
   state.rep=Math.max(0,state.rep-15);
   state.stunned=true;state.stunTimer=90;
   flashBg('#ff0000',400);
   showMsg('⚡ '+msg,'#ff4444',1600);
-  sfxWrong();updateHUD();
-  if(state.rep<=0)gameOver();
+  sfxWrong();
+  updateHUD();
+  if(state.rep<=0)triggerGameOver();
 }
+
 let _jInterval=null;
 function openJudgePanel(enemy){
   state.judging=true;state.judgeTarget=enemy;
@@ -208,144 +308,423 @@ function openJudgePanel(enemy){
     }
   },1000);
 }
+
 function closeJudgePanel(){
   state.judging=false;state.judgeTarget=null;
   document.getElementById('judge-panel').style.display='none';
   clearInterval(_jInterval);
 }
+
 function startBlast(enemy){
   state.blasting=true;state.blastTarget=enemy;
   state.blastClicks=0;state.blastTimer=100;
   showMsg('🔥 狂點爆擊！','#ffff00',2000);
   sfxCharge();flashBg('#ff8800',200);
 }
+
 function updateHUD(){
   document.getElementById('sc').textContent=state.score;
-  document.getElementById('lvdisp').textContent=state.lvl;
+  document.getElementById('focnt').textContent=state.followers;
   const rf=document.getElementById('rep-fill');
   rf.style.width=state.rep+'%';
   rf.style.background=state.rep>50?'#0f0':state.rep>25?'#ff0':'#f00';
+  
+  const sec = Math.ceil((state.phase === 'boss' ? state.bossTimer : state.gameTimer)/60);
+  document.getElementById('timedisp').textContent = sec;
+  document.getElementById('phasedisp').textContent = state.phase === 'boss' ? '🚨 Line大群組Boss' : '闢謠階段';
 }
-function gameOver(){
-  state.phase='gameover';sfxWrong();
-  const g=state.score>2000?'S':state.score>1200?'A':state.score>600?'B':state.score>200?'C':'D';
-  const t={S:'電眼識讀大師',A:'資深事實查核員',B:'查核執行員',C:'媒體識讀實習生',D:'謠言受害者'}[g];
+
+function triggerGameOver(){
+  // 多元結局判定
+  state.phase='gameover';
+  sfxWrong();
+  
+  if(state.bossHp<=0){
+    state.ending = 'clear'; // 攻破長輩群：完美結局
+  } else if(state.deepfakeCount >= 2){
+    state.ending = 'deepfake'; // 誤信AI變臉深偽：冤魂結局
+  } else if(state.brainwashCount >= 3){
+    state.ending = 'brainwash'; // 碰觸過多陰謀論：地雷結局
+  } else if(state.followers >= 5){
+    state.ending = 'normal'; // 粉絲數達標但未攻破Boss：同溫層結局
+  } else {
+    state.ending = 'brainwash'; // 否則為預設洗腦結局
+  }
+
+  let title="",desc="";
+  if(state.ending==='clear'){
+    title="完美結局 — 社會清流";
+    desc="成功攻破萬人長輩群！結局畫面是主角坐在由「真相、科學、理智」組成的寶座上，網路上再也沒有早安圖假訊息，全網一片祥和！";
+  } else if(state.ending==='normal'){
+    title="平凡結局 — 同溫層溫暖";
+    desc="雖然沒能攻破長輩群組，但至少你感化了許多身邊的網民。社會上依舊充滿著謠言，但你的同溫層是一片清醒與溫馨。";
+  } else if(state.ending==='brainwash'){
+    title="地雷結局 — 反被洗腦";
+    desc="點到太多陰謀論狂熱者！主角承受不住邏輯謬誤的疲勞轟炸，最後自己也開始懷疑人生，去相信外星人控制地球，面露崩潰表情。";
+  } else {
+    title="冤魂結局 — 深偽幻影 (Deepfake)";
+    desc="誤信偽裝成真實的AI變臉深偽資訊！你的虛擬人格與臉孔已被黑客完全盜用，身後留下一個揮之不去的幻影干擾你的查核工作。";
+  }
+
   const ov=document.getElementById('overlay');
-  ov.innerHTML=`<h2 style="color:#ff0090">遊戲結束</h2>
-    <p>最終分數: ${state.score}<br><br>查核評級: ${g}<br>${t}</p>
-    <button class="obtn" id="restartBtn">▶ 再來一次</button>`;
+  ov.innerHTML=`<h2 style="color:${state.ending==='clear'?'#ffff00':state.ending==='normal'?'#00f0ff':'#ff0055'}">${title}</h2>
+    <p style="font-size:7px; line-height:2.2; max-width:85%; color:#ccc">${desc}<br><br>最終分數: ${state.score} | 感化網民: ${state.followers} 人</p>
+    <button class="obtn" id="restartBtn">▶ 再試一次</button>`;
   ov.style.display='flex';
   document.getElementById('restartBtn').addEventListener('click',initGame);
 }
+
 function initGame(){
   sfxLoad();
   Object.assign(state,{
-    phase:'playing',score:0,rep:100,
+    phase:'playing',ending:'',score:0,rep:100,
     px:80,py:GROUND,pvx:0,pvy:0,ponGround:true,
     pdir:1,ptick:0,
     charging:false,chargeTarget:null,chargeAmt:0,
     judging:false,judgeTarget:null,
     blasting:false,blastTarget:null,blastClicks:0,blastTimer:0,
     stunned:false,stunTimer:0,
-    enemies:[],spawnTimer:80,lvl:1,scroll:0,
-    keys:{},mouseDown:false
+    history:[],followers:0,
+    gameTimer:60 * 60,lvl:1,
+    bossHp:100,maxBossHp:100,bossTimer:30 * 60,
+    brainwashCount:0,deepfakeCount:0,
+    netizens:[],projectiles:[],particles:[],
+    keys:{},mouseDown:false,scroll:0
   });
   clearInterval(_jInterval);
   document.getElementById('judge-panel').style.display='none';
   document.getElementById('overlay').style.display='none';
   document.getElementById('msg').style.opacity='0';
+  spawnTimer=30;
   updateHUD();
 }
+
 function findNearest(){
-  let best=null,bestD=240;
-  for(let e of state.enemies){
-    if(e.hp<=0||e.captured)continue;
-    const d=Math.hypot(state.mx-(e.x+e.w/2),state.my-(e.y+e.h/2));
+  let best=null,bestD=220;
+  if(state.phase==='boss'){
+    // Boss 關卡鎖定 Boss
+    const bossX=500,bossY=130;
+    const d=Math.hypot(state.mx-bossX,state.my-bossY);
+    if(d<160) return {type:'boss',x:bossX,y:bossY,w:160,h:90};
+  }
+  for(let e of state.netizens){
+    if(e.type==='card' && (e.hp<=0||e.captured))continue;
+    if(e.type==='netizen' && e.state==='saved')continue;
+    let cx=e.x+e.w/2,cy=e.y+e.h/2;
+    const d=Math.hypot(state.mx-cx,state.my-cy);
     if(d<bestD){bestD=d;best=e;}
   }
   return best;
 }
-function spawnParticle(x,y,col){
+
+function spawnParticle(x,y,col,vx,vy){
   state.particles.push({
-    x,y,vx:(Math.random()-0.5)*9,vy:(Math.random()-1)*8,
-    life:35+Math.random()*20,
+    x,y,vx:vx!==undefined ? vx : (Math.random()-0.5)*9,vy:vy!==undefined ? vy : (Math.random()-1)*8,
+    life:25+Math.random()*15,
     col:col||['#ff0090','#00f0ff','#ffff00','#ff8800','#00ff88'][Math.floor(Math.random()*5)],
-    sz:3+Math.random()*4
+    sz:3+Math.random()*3
   });
 }
+
 /* ═══════════════════════════════════════════════
-   UPDATE
+   UPDATE ENGINE
    ═══════════════════════════════════════════════ */
 function update(){
-  if(state.phase!=='playing')return;
+  if(state.phase==='menu'||state.phase==='gameover')return;
   state.ptick++;
+
+  // 拉鋸戰 (Tug of War) 更新
+  if(state.phase==='tugofwar'){
+    state.tugProgress -= 0.28; // 農場持續往下拉
+    if(state.tugProgress <= 0){
+      state.phase = 'playing';
+      penalize('被內容農場徹底洗腦！');
+      state.netizens = state.netizens.filter(n=>n.id!==(state.tugTarget?state.tugTarget.id:0));
+      state.tugTarget = null;
+    }
+    // 產生對方的洗腦文字粒子
+    if(state.ptick%18===0 && state.tugTarget){
+      state.projectiles.push({
+        x:state.tugTarget.x,y:state.tugTarget.y,
+        vx:-(2+Math.random()*2),vy:-(1+Math.random()*2),
+        txt:['驚爆！','震驚！','不看後悔！'][Math.floor(Math.random()*3)],
+        col:'#ff0055',life:80
+      });
+    }
+    // 更新投射物與粒子
+    for(let p of state.projectiles) { p.x+=p.vx; p.y+=p.vy; p.life--; }
+    state.projectiles=state.projectiles.filter(p=>p.life>0);
+    for(let p of state.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.15;p.life--;}
+    state.particles=state.particles.filter(p=>p.life>0);
+    return;
+  }
+
   if(state.judging)return;
-  if(state.stunned){if(--state.stunTimer<=0)state.stunned=false;return;}
+  
+  // 暈眩狀態
+  if(state.stunned){
+    if(--state.stunTimer<=0)state.stunned=false;
+    // 依然更新粒子
+    for(let p of state.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.22;p.life--;}
+    state.particles=state.particles.filter(p=>p.life>0);
+    return;
+  }
+
+  // 爆擊模式
   if(state.blasting){
     if(--state.blastTimer<=0||!state.blastTarget){
       if(state.blastTarget&&state.blastClicks>0){
-        const bonus=Math.min(state.blastClicks*30,500);
+        const bonus=Math.min(state.blastClicks*30,600);
         state.score+=bonus;
         const e=state.blastTarget;
         for(let i=0;i<24;i++)spawnParticle(e.x+e.w/2,e.y+e.h/2);
-        e.hp=0;sfxBlast();flashBg('#ffffff',150);updateHUD();
+        e.hp=0;sfxBlast();flashBg('#ffffff',150);
+        updateHUD();
       }
       state.blasting=false;state.blastTarget=null;
     }
+    // 依然更新粒子
+    for(let p of state.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.22;p.life--;}
+    state.particles=state.particles.filter(p=>p.life>0);
     return;
   }
-  if(state.keys['a']||state.keys['arrowleft']){state.pvx=-SPEED;state.pdir=-1;}
-  else if(state.keys['d']||state.keys['arrowright']){state.pvx=SPEED;state.pdir=1;}
-  else state.pvx=0;
+
+  // 基礎操控 (Deepfake 虛擬幻影干擾：反轉控制)
+  let ctrlReverse = false;
+  if(state.deepfakeCount > 0 && Math.floor(state.ptick / 180) % 2 === 0){
+    ctrlReverse = true;
+  }
+
+  let moveSpeed = SPEED;
+  let moveDir = 0;
+  if(state.keys['a']||state.keys['arrowleft']){
+    moveDir = ctrlReverse ? 1 : -1;
+  } else if(state.keys['d']||state.keys['arrowright']){
+    moveDir = ctrlReverse ? -1 : 1;
+  }
+  
+  if(moveDir !== 0){
+    state.pvx = moveDir * moveSpeed;
+    state.pdir = moveDir;
+  } else {
+    state.pvx = 0;
+  }
+
   if((state.keys[' ']||state.keys['arrowup'])&&state.ponGround){
     state.pvy=JUMP;state.ponGround=false;sfxJump();
   }
+  
   state.px+=state.pvx;
   state.pvy+=GRAVITY;state.py+=state.pvy;
   if(state.py>=GROUND){state.py=GROUND;state.pvy=0;state.ponGround=true;}
   state.px=Math.max(20,Math.min(W-30,state.px));
-  const newLvl=1+Math.floor(state.score/500);
-  if(newLvl>state.lvl){
-    state.lvl=newLvl;sfxLevelUp();
-    showMsg('★ LEVEL UP! LV.'+state.lvl+' ★','#ffff00',2000);
-    flashBg('#ffff0044',500);updateHUD();
+
+  // 記錄歷史軌跡 (為粉絲貪食蛇提供定位)
+  state.history.push({x:state.px,y:state.py});
+  if(state.history.length > 200) state.history.shift();
+
+  // 一般關卡計時與等級提升
+  if(state.phase==='playing'){
+    state.gameTimer--;
+    const newLvl=1+Math.floor(state.score/800);
+    if(newLvl>state.lvl){
+      state.lvl=newLvl;sfxLevelUp();
+      showMsg('★ LEVEL UP! LV.'+state.lvl+' ★','#ffff00',2000);
+      flashBg('#ffff0044',500);
+      updateHUD();
+    }
+    
+    if(--spawnTimer<=0){
+      spawnEntity();
+      spawnTimer=Math.max(45,110-state.lvl*10);
+    }
+    
+    // 計時結束進入 Boss 關卡
+    if(state.gameTimer<=0){
+      state.phase='boss';
+      state.netizens=[]; // 清空小怪
+      state.projectiles=[];
+      showMsg('🚨 進入家族萬人Line群組大決戰！🚨','#ff0055',3000);
+      sfxLevelUp();
+      updateHUD();
+    }
   }
-  if(--state.spawnTimer<=0){
-    spawnEnemy();
-    state.spawnTimer=Math.max(60,180-state.lvl*12);
+
+  // Boss 關卡計時與子彈射擊
+  if(state.phase==='boss'){
+    state.bossTimer--;
+    if(state.bossTimer<=0){
+      triggerGameOver();
+      return;
+    }
+    // Boss 射擊巨大的假新聞宣傳字卡
+    if(state.ptick%100===0){
+      const rumors = ['香蕉致癌！','自來水是生化武器！','鹽巴藏毒！','快轉傳！明天起停水'];
+      state.projectiles.push({
+        x:500,y:120+Math.random()*60,
+        vx:-(2.5+Math.random()*1.5),vy:0,
+        txt:'⚠️ '+rumors[Math.floor(Math.random()*rumors.length)],
+        col:'#ff0033',life:240,isBossRumor:true
+      });
+    }
   }
-  for(let e of state.enemies){
-    if(e.hp<=0)continue;
-    e.x-=e.speed;e.glow+=0.07;
-    if(e.flash>0)e.flash--;
-    if(e.x+e.w<-20){
-      if(!e.real)penalize('謠言漏網！公信力受損');
+
+  // 更新實體 (網民、農場、陰謀論者、字卡)
+  for(let e of state.netizens){
+    if(e.type==='card' && e.hp<=0)continue;
+    
+    // 移動邏輯
+    if(e.type==='farm'){
+      if(e.x > e.targetX) e.x -= e.speed;
+      else {
+        // 農場灌輸假新聞到附近的網民
+        e.shootTimer--;
+        if(e.shootTimer<=0){
+          e.shootTimer=65;
+          const nearestNet = state.netizens.find(n=>n.type==='netizen'&&n.state==='neutral'&&Math.abs(n.x-e.x)<200);
+          if(nearestNet){
+            state.projectiles.push({
+              x:e.x,y:e.y+10,
+              vx:(nearestNet.x-e.x)/40,vy:(nearestNet.y-e.y)/40,
+              txt:'謠言灌輸！',col:'#ff0055',life:40
+            });
+            nearestNet.sanity = Math.max(0, nearestNet.sanity-15);
+          }
+        }
+      }
+    } else if(e.type==='troll') {
+      e.x -= e.speed;
+      e.glitch = Math.sin(state.ptick*0.1)*5;
+      // 陰謀論者發射「邏輯謬誤」攻擊玩家
+      e.shootTimer--;
+      if(e.shootTimer<=0){
+        e.shootTimer=110;
+        const dx = state.px - e.x, dy = state.py - e.y;
+        const dist = Math.hypot(dx,dy);
+        state.projectiles.push({
+          x:e.x,y:e.y,
+          vx:(dx/dist)*3.5,vy:(dy/dist)*3.5,
+          txt:['陰謀！','洗腦包！','假旗行動！','收錢闢謠！'][Math.floor(Math.random()*4)],
+          col:'#a800ff',life:160,isFallacy:true
+        });
+      }
+    } else {
+      e.x -= e.speed;
+    }
+    
+    if(e.type==='card'){
+      e.glow += 0.07;
+      if(e.flash>0)e.flash--;
+    }
+    
+    // 逸出螢幕判定
+    if(e.x + (e.w || 20) < -200){
+      if(e.type==='card' && !e.real && !e.isDeepfake) penalize('謠言漏網！公信力受損');
       e.hp=0;
     }
   }
-  state.enemies=state.enemies.filter(e=>e.hp>0);
+  
+  // 過濾死亡字卡
+  state.netizens=state.netizens.filter(e=>(e.type==='card'&&e.hp<=0)?false:true);
+
+  // 更新飛行投射物
+  for(let p of state.projectiles){
+    p.x+=p.vx;p.y+=p.vy;
+    
+    // 與玩家碰撞判定
+    if(Math.hypot(state.px-p.x, (state.py-30)-p.y) < 25){
+      p.life = 0;
+      if(p.isFallacy){
+        state.brainwashCount++;
+        penalize('中招！吸入邏輯謬誤暈眩！');
+      } else if(p.isBossRumor){
+        penalize('被長輩謠言字卡重傷！');
+      }
+    }
+  }
+  state.projectiles=state.projectiles.filter(p=>p.life>0);
+
+  // 滑鼠蓄力查核判定 (修復誤觸，必須長按 1.5 秒才觸發鎖定)
   if(state.mouseDown&&!state.chargeTarget&&!state.blasting){
     const n=findNearest();
-    if(n&&!n.real){state.charging=true;state.chargeTarget=n;state.chargeAmt=0;}
-    else if(n&&n.real){penalize('⚠ 不可攻擊真實資訊！');state.mouseDown=false;}
+    if(n){
+      state.charging=true;
+      state.chargeTarget=n;
+      state.chargeAmt=0;
+    }
   }
+  
   if(state.charging&&state.chargeTarget){
-    if(!state.mouseDown||state.chargeTarget.hp<=0){
-      state.charging=false;state.chargeTarget=null;state.chargeAmt=0;return;
-    }
-    state.chargeAmt=Math.min(state.chargeAmt+2.5,100);
-    if(state.chargeAmt>=100){
-      const t=state.chargeTarget;
+    // 釋放滑鼠中斷蓄力，中斷不會有任何懲罰 (修復誤觸問題)
+    if(!state.mouseDown){
       state.charging=false;state.chargeTarget=null;state.chargeAmt=0;
-      openJudgePanel(t);
+    } else {
+      // 1.5秒蓄力時間 = 90幀 (Troll 陰謀論者難以感化，需 5秒 = 300幀)
+      const isTroll = state.chargeTarget.type==='troll';
+      const chargeStep = isTroll ? (100/300) : (100/90);
+      state.chargeAmt = Math.min(state.chargeAmt+chargeStep, 100);
+      
+      // 粒子蓄力效果
+      if(state.ptick%5===0){
+        spawnParticle(state.chargeTarget.x+Math.random()*20, state.chargeTarget.y+Math.random()*20, '#00f0ff');
+      }
+      
+      if(state.chargeAmt>=100){
+        const t=state.chargeTarget;
+        state.charging=false;state.chargeTarget=null;state.chargeAmt=0;
+        
+        if(t.type==='card'){
+          if(t.real){
+            // 真實資訊
+            penalize('⚠ 不可攻擊真實資訊！');
+            state.mouseDown=false;
+          } else if(t.isDeepfake){
+            // Deepfake 假新聞
+            state.deepfakeCount++;
+            showMsg('⚠️ 誤信 Deepfake 深偽！幻影附身！','#ff0033',1800);
+            sfxWrong();
+            t.hp = 0;
+          } else {
+            // 普通假新聞卡
+            openJudgePanel(t);
+          }
+        } else if(t.type==='netizen'){
+          // 感化中立網民
+          t.state='saved';
+          state.followers++;
+          state.score+=200;
+          sfxCorrect();
+          showMsg('💚 成功開化網民！粉絲增加！','#00ff88');
+          for(let i=0;i<12;i++)spawnParticle(t.x+10,t.y+15,'#00ff88');
+        } else if(t.type==='troll'){
+          // 感化陰謀論者
+          t.hp=0;
+          state.netizens=state.netizens.filter(n=>n.id!==t.id);
+          state.followers++;
+          state.score+=400;
+          sfxCorrect();
+          showMsg('💚 感化陰謀論者為理智粉！','#00ff88');
+          for(let i=0;i<12;i++)spawnParticle(t.x+10,t.y+15,'#a800ff');
+        }
+      }
     }
   }
+
+  // 粒子更新
   for(let p of state.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.22;p.life--;}
   state.particles=state.particles.filter(p=>p.life>0);
+  
+  // 被動分數 (每個清醒粉絲每秒+2分)
+  if(state.ptick%30===0){
+    state.score += state.followers * 1;
+    updateHUD();
+  }
+  
   state.scroll+=0.5;
 }
+
 /* ═══════════════════════════════════════════════
-   DRAW — BG & GROUND
+   DRAW BG, GROUND, PLAYER, ENEMY
    ═══════════════════════════════════════════════ */
 function drawBG(){
   ctx.fillStyle='#05050f';ctx.fillRect(0,0,W,H);
@@ -354,13 +733,8 @@ function drawBG(){
     const gx=((i*80-(state.scroll*0.28|0))%760+760)%760;
     ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();
   }
-  ctx.fillStyle='#00f0ff10';ctx.font='7px monospace';ctx.textAlign='left';
-  const ch=['0','1','▓','▒','░'];
-  for(let i=0;i<14;i++){
-    const bx=((i*50+(state.scroll*0.15|0))%760+760)%760;
-    ctx.fillText(ch[(state.ptick+i*3)%ch.length],bx,24+Math.sin(state.ptick*0.025+i)*14);
-  }
 }
+
 function drawGround(){
   ctx.fillStyle='#0a1220';ctx.fillRect(0,GROUND+8,W,H-GROUND-8);
   ctx.strokeStyle='#00f0ff';ctx.lineWidth=2;
@@ -371,388 +745,520 @@ function drawGround(){
     const bx=((i*72-(state.scroll*0.45|0))%800+800)%800-10;
     const bh=40+Math.sin(i*2.1)*28;
     ctx.fillStyle='#081020';ctx.fillRect(bx,GROUND+8-bh,26,bh);
-    ctx.strokeStyle='#00f0ff1a';ctx.lineWidth=0.5;ctx.strokeRect(bx,GROUND+8-bh,26,bh);
-    for(let r=0;r<3;r++)for(let c=0;c<2;c++){
-      if(Math.sin(state.ptick*0.04+i+r*7+c*3)>0.2){
-        ctx.fillStyle='#00f0ff20';ctx.fillRect(bx+3+c*11,GROUND+8-bh+5+r*13,8,8);
-      }
-    }
   }
 }
-/* ═══════════════════════════════════════════════
-   DRAW — 3 NPC CHARACTERS
-   LINE: 華麗翡翠綠玉姐 (platform 0)
-   FB:   深寶藍珠寶太太 (platform 1)
-   Threads: 黑色潮男    (platform 2)
-   ═══════════════════════════════════════════════ */
-// Platform NPC colours
-const NPC_STYLE=[
-  // LINE - jade green
-  {bodyCol:'#0d6e2a',accentCol:'#2ecc52',skinCol:'#f5c896',hairCol:'#3a1a00',
-   shoeCol:'#1a4d10',emblemEmoji:'💚',labelCol:'#2ecc52',eyeCol:'#2ecc52'},
-  // FB - royal blue
-  {bodyCol:'#0a2a8c',accentCol:'#4488ff',skinCol:'#f8d5a0',hairCol:'#2a1a00',
-   shoeCol:'#071855',emblemEmoji:'💎',labelCol:'#4488ff',eyeCol:'#4488ff'},
-  // Threads - black/mono
-  {bodyCol:'#1a1a1a',accentCol:'#aaaaaa',skinCol:'#f0c888',hairCol:'#111111',
-   shoeCol:'#111111',emblemEmoji:'⚫',labelCol:'#cccccc',eyeCol:'#cccccc'},
-];
-function drawPlayer(){
-  const x=Math.round(state.px),y=Math.round(state.py);
-  ctx.save();ctx.translate(x,y);
-  if(state.pdir<0)ctx.scale(-1,1);
-  const blink=state.stunned&&Math.floor(state.ptick/5)%2===0;
-  const bob=state.ponGround?0:Math.sin(state.ptick*0.3)*1;
-  // Shadow
-  ctx.fillStyle='rgba(0,240,255,0.15)';
-  ctx.beginPath();ctx.ellipse(0,3,14,3,0,0,Math.PI*2);ctx.fill();
-  // Legs — dark trousers
+
+function drawPlayerSprite(x, y, pdir, stunned, ptick, scaleX=1, scaleY=1){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(pdir * scaleX, scaleY);
+  
+  const blink=stunned&&Math.floor(ptick/5)%2===0;
+
+  // 腿
   ctx.fillStyle=blink?'#ff6666':'#111133';
-  const lx=state.ponGround?0:bob;
-  ctx.fillRect(-8,-20+lx,6,20);ctx.fillRect(2,-20-lx,6,20);
-  // Shoes — white sneakers
-  ctx.fillStyle=blink?'#ff9999':'#eee';
-  ctx.fillRect(-10,-1+lx,10,5);ctx.fillRect(1,-1-lx,11,5);
-  ctx.fillStyle='#aaa';ctx.fillRect(-10,-1+lx,10,2);ctx.fillRect(1,-1-lx,11,2);
-  // Body — black hoodie with magenta accent
+  ctx.fillRect(-8,-20,6,20);ctx.fillRect(2,-20,6,20);
+  
+  // 身體 (黑色連帽衫與粉色點綴)
   ctx.fillStyle=blink?'#ff6666':'#111';
   ctx.fillRect(-12,-44,24,26);
   ctx.fillStyle=blink?'#ff4488':'#ff0090';
   ctx.fillRect(-12,-44,4,26);ctx.fillRect(8,-44,4,26);
-  // Pocket
-  ctx.fillStyle='#222';ctx.fillRect(-7,-36,14,10);
-  ctx.fillStyle='#ff009033';ctx.fillRect(-7,-36,14,10);
-  // 放大鏡 arm
-  ctx.fillStyle=blink?'#ff6666':'#333';
-  ctx.fillRect(11,-43,7,19);ctx.fillRect(-18,-43,7,19);
-  // Magnifier
+
+  // 放大鏡手部
+  ctx.fillStyle='#333';
+  ctx.fillRect(11,-43,7,19);
+
+  // 放大鏡 (真相查核槍)
   ctx.strokeStyle='#00f0ff';ctx.lineWidth=2.5;
-  ctx.shadowColor='#00f0ff';ctx.shadowBlur=10;
   ctx.beginPath();ctx.arc(21,-29,9,0,Math.PI*2);ctx.stroke();
   ctx.fillStyle='#00f0ff18';ctx.fill();
   ctx.beginPath();ctx.moveTo(28,-21);ctx.lineTo(35,-14);ctx.stroke();
-  ctx.shadowBlur=0;
-  // Lens glint
-  ctx.fillStyle='#00f0ffaa';ctx.fillRect(16,-34,4,4);
-  // Head
+
+  // 頭部
   ctx.fillStyle=blink?'#ff9988':'#f0c888';
   ctx.fillRect(-9,-64,18,21);
-  // Hair black cap
   ctx.fillStyle='#111';
-  ctx.fillRect(-11,-66,22,12);ctx.fillRect(-14,-64,5,8);ctx.fillRect(10,-68,5,10);
-  // Cap brim
+  ctx.fillRect(-11,-66,22,12);
   ctx.fillRect(-13,-55,26,4);
-  // Visor / sunglasses
-  ctx.fillStyle='#ff009099';ctx.fillRect(-9,-57,9,5);
-  ctx.fillStyle='#ff009099';ctx.fillRect(1,-57,8,5);
-  ctx.fillStyle='#222';ctx.fillRect(-1,-57,2,5);
-  // Mouth smirk
-  ctx.fillStyle='#c06030';ctx.fillRect(-4,-46,5,3);ctx.fillRect(1,-46,3,2);
-  // Stun star
-  if(state.stunned){ctx.font='14px serif';ctx.textAlign='center';ctx.fillText('💫',0,-78);}
-  // Beam
+  
+  // 眼鏡
+  ctx.fillStyle='#ff009099';ctx.fillRect(-9,-57,8,5);ctx.fillRect(1,-57,8,5);
+
+  ctx.restore();
+}
+
+function drawPlayer(){
+  const x=Math.round(state.px),y=Math.round(state.py);
+  
+  // 繪製 Deepfake 虛擬幻影
+  if(state.deepfakeCount > 0){
+    const phantomIdx = Math.max(0, state.history.length - 15);
+    const phantomPos = state.history[phantomIdx] || {x: x - 40, y: y};
+    ctx.globalAlpha = 0.35 + Math.sin(state.ptick*0.1)*0.15;
+    ctx.shadowColor = '#ff0033'; ctx.shadowBlur = 10;
+    drawPlayerSprite(phantomPos.x, phantomPos.y, state.pdir, false, state.ptick, 1, 1);
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1.0;
+  }
+
+  // 繪製主角
+  drawPlayerSprite(x, y, state.pdir, state.stunned, state.ptick);
+
+  // 繪製跟隨的「清醒粉絲鏈」
+  for(let i=0; i<state.followers; i++){
+    const followIdx = Math.max(0, state.history.length - 1 - (i + 1) * 16);
+    const pos = state.history[followIdx] || {x: x - (i+1)*25, y: y};
+    
+    ctx.save();
+    ctx.translate(pos.x, pos.y);
+    
+    // 綠色網民造型
+    ctx.fillStyle='#2ecc71';
+    ctx.fillRect(-6,-24,12,24); // 身體
+    ctx.fillStyle='#f5c896';
+    ctx.fillRect(-5,-34,10,10); // 頭
+    ctx.fillStyle='#27ae60';
+    ctx.fillRect(-5,-34,10,3);  // 頭髮
+    
+    // 綠心 💚
+    ctx.fillStyle='#2ecc71';
+    ctx.font='7px sans-serif';
+    ctx.fillText('💚',-4,-38);
+    
+    ctx.restore();
+  }
+
+  // 暈眩效果
+  if(state.stunned){
+    ctx.font='14px serif';ctx.textAlign='center';
+    ctx.fillText('💫',x,y-78);
+  }
+
+  // 繪製「真相射線」
   if((state.charging||state.blasting)&&(state.chargeTarget||state.blastTarget)){
     const tgt=state.blasting?state.blastTarget:state.chargeTarget;
     ctx.strokeStyle=state.blasting?'#ff8800':'#00f0ff';
     ctx.lineWidth=state.blasting?4:2;
     ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;
-    ctx.setLineDash(state.blasting?[5,3]:[]);
-    ctx.beginPath();ctx.moveTo(19,-29);
-    ctx.lineTo(tgt.x+tgt.w/2-x,tgt.y+tgt.h/2-y);
-    ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+    ctx.beginPath();ctx.moveTo(state.px+20*state.pdir,state.py-35);
+    ctx.lineTo(tgt.x+tgt.w/2,tgt.y+tgt.h/2);
+    ctx.stroke();ctx.shadowBlur=0;
   }
-  ctx.restore();
 }
-/* ── NPC sprite floating above card ── */
-function drawNPCSprite(e){
-  if(e.hp<=0)return;
-  const s=NPC_STYLE[e.platform];
+
+// 繪製 3 種網民/農場/陰謀論者 Sprite
+function drawNetizenSprite(e){
   const cx=e.x+e.w/2;
-  // Float up-down
-  const floatY=e.y-45+Math.sin(state.ptick*0.04+e.glow)*3;
-  ctx.save();ctx.translate(cx,floatY);
-  // Shadow
-  ctx.fillStyle='rgba(0,0,0,0.3)';
-  ctx.beginPath();ctx.ellipse(0,32,14,3,0,0,Math.PI*2);ctx.fill();
-  if(e.platform===0){
-    // ── LINE: 翡翠綠玉姐 ──────────────────────────
-    // 長裙
-    ctx.fillStyle=s.bodyCol;
-    ctx.beginPath();ctx.moveTo(-12,20);ctx.lineTo(12,20);ctx.lineTo(15,35);ctx.lineTo(-15,35);ctx.closePath();ctx.fill();
-    // 身體
-    ctx.fillStyle=s.bodyCol;ctx.fillRect(-10,-8,20,28);
-    // 翡翠刺繡
-    ctx.fillStyle=s.accentCol;
-    for(let i=0;i<3;i++){ctx.fillRect(-8+i*6,-4,3,20);}
-    // 珠子項鍊
-    ctx.fillStyle=s.accentCol;
-    for(let i=0;i<7;i++){
-      ctx.beginPath();ctx.arc(-9+i*3,-10,2,0,Math.PI*2);ctx.fill();
-    }
-    // 手
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-14,2,4,12);ctx.fillRect(10,2,4,12);
-    // 扇子
-    ctx.fillStyle='#ffe088';
-    ctx.beginPath();ctx.arc(18,8,8,Math.PI*1.2,Math.PI*0.2);ctx.lineTo(18,8);ctx.closePath();ctx.fill();
-    ctx.fillStyle=s.accentCol;ctx.beginPath();ctx.arc(18,8,8,Math.PI*1.2,Math.PI*0.2);ctx.stroke();
-    // 頭
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-8,-24,16,18);
-    // 盤髮
-    ctx.fillStyle=s.hairCol;ctx.fillRect(-9,-26,18,8);
-    ctx.beginPath();ctx.arc(0,-24,9,Math.PI,0);ctx.fill();
-    // 髮簪
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-1,-34,2,14);
-    ctx.beginPath();ctx.arc(0,-34,3,0,Math.PI*2);ctx.fill();
-    // 翡翠耳環
-    ctx.fillStyle=s.accentCol;
-    ctx.beginPath();ctx.arc(-10,-18,3,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(10,-18,3,0,Math.PI*2);ctx.fill();
-    // 眼睛
-    ctx.fillStyle='#000';ctx.fillRect(-5,-19,4,3);ctx.fillRect(1,-19,4,3);
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-4,-18,2,2);ctx.fillRect(2,-18,2,2);
-    // 口紅紅唇
-    ctx.fillStyle='#dd2255';ctx.fillRect(-4,-13,8,3);
-    // 鞋
-    ctx.fillStyle=s.shoeCol;ctx.fillRect(-13,32,12,5);ctx.fillRect(2,32,12,5);
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-10,36,3,3);ctx.fillRect(7,36,3,3); // 高跟
+  const floatY=e.y+Math.sin(state.ptick*0.08+e.id)*2;
+  
+  ctx.save();
+  ctx.translate(cx, floatY);
+  
+  if(e.type==='netizen'){
+    // 1. 中立網民 (灰色身體)
+    ctx.fillStyle='#7f8c8d';ctx.fillRect(-7,-24,14,24);
+    ctx.fillStyle='#f5c896';ctx.fillRect(-6,-34,12,10);
+    ctx.fillStyle='#555';ctx.fillRect(-6,-34,12,4);
+    // 理智值進度條
+    ctx.fillStyle='#222';ctx.fillRect(-15,-44,30,4);
+    ctx.fillStyle='#00f0ff';ctx.fillRect(-15,-44,30*(e.sanity/100),4);
+    ctx.strokeStyle='#fff';ctx.lineWidth=0.5;ctx.strokeRect(-15,-44,30,4);
+    ctx.fillStyle='#fff';ctx.font='bold 7px sans-serif';ctx.fillText('❔',-3,-48);
+    
+  } else if(e.type==='farm') {
+    // 2. 內容農場 (穿粉色惡魔裝)
+    ctx.fillStyle='#ff0055';ctx.fillRect(-8,-26,16,26);
+    ctx.fillStyle='#ff0055';ctx.fillRect(-12,-20,4,12);ctx.fillRect(8,-20,4,12); // 翅膀
+    ctx.fillStyle='#f5c896';ctx.fillRect(-6,-36,12,10);
+    ctx.fillStyle='#111';ctx.fillRect(-7,-38,14,4); // 惡魔角
+    ctx.fillStyle='#000';ctx.fillRect(-4,-31,2,2);ctx.fillRect(2,-31,2,2); // 眼
+    // 標籤
+    ctx.fillStyle='#ff0055';ctx.font='bold 6px "Press Start 2P"';ctx.textAlign='center';
+    ctx.fillText('FARM',0,-43);
+    
+  } else if(e.type==='troll') {
+    // 3. 陰謀論狂熱者 (Glitch 紫紅色)
+    ctx.fillStyle='#a800ff';ctx.fillRect(-8+e.glitch,-24,16,24);
+    ctx.fillStyle='#f5c896';ctx.fillRect(-6+e.glitch,-34,12,10);
+    ctx.fillStyle='#000';ctx.fillRect(-6+e.glitch,-34,12,3); // 黑色刺蝟頭
+    ctx.fillStyle='#ff0033';ctx.fillRect(-4+e.glitch,-30,2,2);ctx.fillRect(2+e.glitch,-30,2,2); // 紅眼
+    // 標籤
+    ctx.fillStyle='#a800ff';ctx.font='bold 6px "Press Start 2P"';ctx.textAlign='center';
+    ctx.fillText('TROLL',0,-42);
   }
-  else if(e.platform===1){
-    // ── FB: 深寶藍珠寶太太 ───────────────────────
-    // 裙擺蓬蓬
-    ctx.fillStyle=s.bodyCol;
-    ctx.beginPath();ctx.moveTo(-14,20);ctx.lineTo(14,20);ctx.lineTo(20,35);ctx.lineTo(-20,35);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=s.accentCol;ctx.lineWidth=1;ctx.stroke();
-    // 身體
-    ctx.fillStyle=s.bodyCol;ctx.fillRect(-10,-8,20,28);
-    // 珠寶裝飾金邊
-    ctx.strokeStyle='#ffd700';ctx.lineWidth=1.5;
-    ctx.strokeRect(-10,-8,20,28);
-    // 項鍊鑽石
-    ctx.fillStyle='#ffd700';
-    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(-6+i*3,-10,2,0,Math.PI*2);ctx.fill();}
-    // 手袋
-    ctx.fillStyle='#ffd700';ctx.fillRect(10,5,8,12);
-    ctx.fillStyle='#aa8800';ctx.fillRect(10,5,8,3);
-    ctx.strokeStyle='#aa8800';ctx.lineWidth=0.8;ctx.strokeRect(10,5,8,12);
-    // 手
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-14,2,4,10);ctx.fillRect(10,2,4,10);
-    // 戒指
-    ctx.fillStyle='#ffd700';ctx.beginPath();ctx.arc(-11,8,2,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#44f';ctx.beginPath();ctx.arc(-11,8,1,0,Math.PI*2);ctx.fill();
-    // 頭
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-8,-24,16,18);
-    // 髮型優雅捲髮
-    ctx.fillStyle=s.hairCol;
-    ctx.beginPath();ctx.arc(0,-24,10,Math.PI,0);ctx.fill();
-    ctx.fillRect(-10,-24,20,6);
-    // 波浪捲
-    for(let i=0;i<4;i++){
-      ctx.beginPath();ctx.arc(-8+i*5,-24,3,0,Math.PI*2);
-      ctx.fillStyle=i%2===0?s.hairCol:'#3a2000';ctx.fill();
-    }
-    // 大耳環吊墜
-    ctx.fillStyle='#ffd700';
-    ctx.beginPath();ctx.arc(-11,-17,2,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(11,-17,2,0,Math.PI*2);ctx.fill();
-    // 珍珠墜
-    ctx.fillStyle='#fff';
-    ctx.beginPath();ctx.arc(-11,-12,2,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(11,-12,2,0,Math.PI*2);ctx.fill();
-    // 眼睛淡藍
-    ctx.fillStyle='#002288';ctx.fillRect(-5,-19,4,3);ctx.fillRect(1,-19,4,3);
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-4,-18,2,2);ctx.fillRect(2,-18,2,2);
-    // 嘴唇
-    ctx.fillStyle='#cc2244';ctx.fillRect(-4,-13,8,3);
-    // 高跟
-    ctx.fillStyle='#ffd700';ctx.fillRect(-13,32,11,4);ctx.fillRect(3,32,11,4);
-    ctx.fillRect(-11,36,3,3);ctx.fillRect(11,36,3,3);
-    // 帽子小禮帽
-    ctx.fillStyle=s.bodyCol;ctx.fillRect(-8,-35,16,8);ctx.fillRect(-13,-30,26,4);
-    ctx.strokeStyle='#ffd700';ctx.lineWidth=1;ctx.strokeRect(-8,-35,16,8);ctx.strokeRect(-13,-30,26,4);
-    ctx.fillStyle='#ffd700';ctx.fillRect(-4,-36,8,2);
-  }
-  else{
-    // ── Threads: 黑色潮男 ─────────────────────────
-    // 垂感長褲
-    ctx.fillStyle='#111';ctx.fillRect(-8,18,8,18);ctx.fillRect(1,18,8,18);
-    // 白線褲管
-    ctx.fillStyle='#444';ctx.fillRect(-8,18,2,18);ctx.fillRect(8,18,2,18);
-    // 身體oversized黑T
-    ctx.fillStyle='#1a1a1a';ctx.fillRect(-13,-10,26,30);
-    // LOGO
-    ctx.fillStyle=s.accentCol;ctx.font='bold 10px sans-serif';ctx.textAlign='center';
-    ctx.fillText('⚡',0,6);
-    // 衣領
-    ctx.fillStyle='#111';ctx.fillRect(-5,-10,10,6);
-    // 手臂長袖
-    ctx.fillStyle='#1a1a1a';ctx.fillRect(-18,-8,5,18);ctx.fillRect(13,-8,5,18);
-    // 手腕細節
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-18,8,5,3);ctx.fillRect(13,8,5,3);
-    // 手
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-18,10,5,8);ctx.fillRect(13,10,5,8);
-    // 手機
-    ctx.fillStyle='#222';ctx.fillRect(14,4,4,8);
-    ctx.fillStyle=s.accentCol;ctx.fillRect(14,4,4,1);
-    // 頭
-    ctx.fillStyle=s.skinCol;ctx.fillRect(-8,-26,16,18);
-    // 毛帽/棒球帽
-    ctx.fillStyle='#111';ctx.fillRect(-9,-32,18,10);ctx.fillRect(-12,-27,24,5);
-    ctx.fillStyle='#333';ctx.fillRect(-7,-34,14,6);
-    // 頂帽徽
-    ctx.fillStyle=s.accentCol;ctx.fillRect(-2,-36,4,6);ctx.fillRect(-4,-32,8,2);
-    // 眼睛細長
-    ctx.fillStyle='#111';ctx.fillRect(-5,-20,4,2);ctx.fillRect(1,-20,4,2);
-    ctx.fillStyle=s.eyeCol;ctx.fillRect(-4,-20,2,1);ctx.fillRect(2,-20,2,1);
-    // 嘴略張
-    ctx.fillStyle='#8a5020';ctx.fillRect(-3,-14,6,3);
-    // 耳環
-    ctx.fillStyle='#aaa';ctx.beginPath();ctx.arc(-9,-20,2,0,Math.PI*2);ctx.fill();
-    // 球鞋
-    ctx.fillStyle='#eee';ctx.fillRect(-10,34,10,5);ctx.fillRect(1,34,10,5);
-    ctx.fillStyle='#ccc';ctx.fillRect(-10,34,10,2);ctx.fillRect(1,34,10,2);
-    ctx.fillStyle='#ff4400';ctx.fillRect(-10,36,3,2);ctx.fillRect(8,36,3,2);
-  }
-  // Platform label floating above head
-  ctx.fillStyle=s.labelCol;
-  ctx.font='bold 6px "Press Start 2P",monospace';ctx.textAlign='center';
-  const plabels=['LINE','FB','Threads'];
-  ctx.fillText(plabels[e.platform],0,-42);
+  
   ctx.restore();
 }
-/* ── NEWS CARD ── */
+
 function drawCard(e){
   if(e.hp<=0)return;
   const pulse=Math.sin(e.glow)*0.5+0.5;
   ctx.save();
-  if(!e.real){ctx.shadowColor=e.badgeCol;ctx.shadowBlur=6+pulse*8;}
-  // Card body
+  ctx.shadowColor=e.badgeCol;ctx.shadowBlur=6+pulse*8;
+
+  // 卡片背景
   ctx.fillStyle=e.flash>0?'#2a0015':e.cardCol;
   ctx.fillRect(e.x,e.y,e.w,e.h);
-  // Border
-  ctx.strokeStyle=e.flash>0?'#ffff00':(e.real?'#00ff88':e.badgeCol);
+  ctx.strokeStyle=e.flash>0?'#ffff00':e.badgeCol;
   ctx.lineWidth=e.flash>0?2.5:1.5;
   ctx.strokeRect(e.x,e.y,e.w,e.h);
   ctx.shadowBlur=0;
-  // Badge strip
+
+  // 頂部橫條
   ctx.fillStyle=e.badgeCol;
   ctx.fillRect(e.x+1,e.y+1,e.w-2,17);
   ctx.fillStyle='#fff';
   ctx.font='bold 7px "Press Start 2P",monospace';
-  ctx.textAlign='left';
   ctx.fillText(e.badge,e.x+6,e.y+13);
-  // News text — clear CJK font
+
+  // 內文 (Noto Sans 中文字型)
   const lines=e.txt.split('\n');
   ctx.textAlign='left';
   lines.forEach((line,i)=>{
     if(i>=3)return;
-    const fy=e.y+32+i*17;
-    ctx.font=`bold 13px 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif`;
-    // Drop shadow for readability
+    const fy=e.y+31+i*16;
+    ctx.font=`bold 12px 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif`;
     ctx.fillStyle='rgba(0,0,0,0.8)';
     ctx.fillText(line,e.x+7,fy+1);
-    ctx.fillStyle=e.real?'#aeffcc':'#ffe8f8';
+    ctx.fillStyle='#fff';
     ctx.fillText(line,e.x+6,fy);
   });
-  // Capture highlight
-  if(e.captured&&state.charging){
-    ctx.strokeStyle='#ffff00';ctx.lineWidth=2;
-    ctx.shadowColor='#ffff00';ctx.shadowBlur=10;
-    ctx.strokeRect(e.x-3,e.y-3,e.w+6,e.h+6);
-    ctx.shadowBlur=0;
-  }
-  // Real news footer
-  if(e.real){
-    ctx.fillStyle='#00ff8830';ctx.fillRect(e.x+1,e.y+e.h-13,e.w-2,12);
-    ctx.fillStyle='#00ff88';
-    ctx.font='5.5px "Press Start 2P",monospace';ctx.textAlign='center';
-    ctx.fillText('真實資訊 — 請勿攻擊',e.x+e.w/2,e.y+e.h-4);
-  }
-  // Charge bar
+
+  // 蓄力進度條
   if(e.captured&&state.charging){
     ctx.fillStyle='#00f0ff22';ctx.fillRect(e.x,e.y-12,e.w,7);
-    const grad=ctx.createLinearGradient(e.x,0,e.x+e.w,0);
-    grad.addColorStop(0,'#00f0ff');grad.addColorStop(1,'#ff0090');
-    ctx.fillStyle=grad;ctx.fillRect(e.x,e.y-12,e.w*(state.chargeAmt/100),7);
-    ctx.strokeStyle='#00f0ff66';ctx.lineWidth=0.5;ctx.strokeRect(e.x,e.y-12,e.w,7);
-    ctx.fillStyle='#fff';
-    ctx.font='5px "Press Start 2P",monospace';ctx.textAlign='center';
-    ctx.fillText('蓄力 '+Math.round(state.chargeAmt)+'%',e.x+e.w/2,e.y-6);
+    ctx.fillStyle='#00f0ff';ctx.fillRect(e.x,e.y-12,e.w*(state.chargeAmt/100),7);
   }
+
   ctx.restore();
-  // NPC above card
-  drawNPCSprite(e);
 }
+
+// 繪製投射物與文字氣泡
+function drawProjectiles(){
+  for(let p of state.projectiles){
+    ctx.save();
+    ctx.font=`bold 11px 'Noto Sans TC','Microsoft JhengHei',sans-serif`;
+    ctx.fillStyle=p.col;
+    ctx.shadowColor=p.col;ctx.shadowBlur=6;
+    
+    // 背景氣泡
+    ctx.fillStyle='rgba(10,5,20,0.9)';
+    ctx.strokeStyle=p.col;
+    ctx.lineWidth=1;
+    const tw = ctx.measureText(p.txt).width;
+    ctx.fillRect(p.x-6,p.y-14,tw+12,20);
+    ctx.strokeRect(p.x-6,p.y-14,tw+12,20);
+    
+    ctx.fillStyle=p.col;
+    ctx.fillText(p.txt,p.x,p.y);
+    ctx.restore();
+  }
+}
+
+// 繪製 Boss (萬人長輩 Line 群組)
+function drawBoss(){
+  if(state.phase!=='boss')return;
+  const bx=500,by=100;
+  const floatY = by + Math.sin(state.ptick*0.05)*6;
+  
+  ctx.save();
+  // 綠色對話框泡泡
+  ctx.fillStyle='#2ecc71';
+  ctx.strokeStyle='#fff';
+  ctx.lineWidth=3;
+  ctx.shadowColor='#2ecc71';ctx.shadowBlur=20;
+  
+  // 繪製 Boss 本體 (圓角矩形)
+  const w=160,h=90;
+  ctx.beginPath();
+  ctx.roundRect(bx,floatY,w,h,10);
+  ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;
+  
+  // Boss 文字
+  ctx.fillStyle='#fff';
+  ctx.font=`bold 11px 'Noto Sans TC',sans-serif`;
+  ctx.textAlign='center';
+  ctx.fillText('🏡 我們這一家 (999+)',bx+w/2,floatY+22);
+  
+  // 群組對話模擬
+  ctx.fillStyle='#111';
+  ctx.fillRect(bx+10,floatY+32,w-20,1.5);
+  ctx.fillStyle='#eefae5';
+  ctx.font=`bold 9px 'Noto Sans TC',sans-serif`;
+  ctx.fillText('早安！吃香蕉防新冠！',bx+w/2,floatY+50);
+  ctx.fillText('⚠️ 自來水加了生化武器',bx+w/2,floatY+68);
+  
+  // Boss 頑固值血條
+  ctx.fillStyle='#222';ctx.fillRect(bx,floatY-18,w,8);
+  ctx.fillStyle='#ff0055';ctx.fillRect(bx,floatY-18,w*(state.bossHp/state.maxBossHp),8);
+  ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(bx,floatY-18,w,8);
+  
+  ctx.fillStyle='#fff';ctx.font='bold 6px "Press Start 2P"';
+  ctx.fillText('STUBBORN HP',bx+w/2,floatY-24);
+  
+  ctx.restore();
+}
+
 function drawBlastEffect(){
   if(!state.blasting||!state.blastTarget)return;
   const e=state.blastTarget;
-  if(Math.floor(state.ptick/3)%2===0){
-    ctx.strokeStyle='#ff8800';ctx.lineWidth=3;
-    ctx.shadowColor='#ff8800';ctx.shadowBlur=20;
-    ctx.strokeRect(e.x-4,e.y-4,e.w+8,e.h+8);
-    ctx.shadowBlur=0;
-  }
-  ctx.fillStyle='#ffcc00';ctx.shadowColor='#ff8800';ctx.shadowBlur=6;
-  ctx.font='bold 8px "Press Start 2P",monospace';ctx.textAlign='center';
+  ctx.strokeStyle='#ff8800';ctx.lineWidth=3;
+  ctx.strokeRect(e.x-4,e.y-4,e.w+8,e.h+8);
+  ctx.fillStyle='#ffcc00';
+  ctx.font='bold 8px "Press Start 2P"';ctx.textAlign='center';
   ctx.fillText('CLICK ×'+state.blastClicks,e.x+e.w/2,e.y-17);
-  ctx.shadowBlur=0;
 }
+
 function drawParticles(){
   for(let p of state.particles){
-    ctx.fillStyle=p.col;ctx.shadowColor=p.col;ctx.shadowBlur=5;
+    ctx.fillStyle=p.col;
     ctx.fillRect(Math.round(p.x),Math.round(p.y),Math.ceil(p.sz),Math.ceil(p.sz));
   }
-  ctx.shadowBlur=0;
 }
+
+// 瞄準鎖定指示線
 function drawTargetLine(){
   if(state.judging||state.stunned)return;
   const n=findNearest();if(!n)return;
   ctx.strokeStyle=n.real?'#00ff88':'#ff0090';
   ctx.lineWidth=0.8;ctx.setLineDash([4,4]);
-  ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=4;
   ctx.beginPath();ctx.moveTo(state.px,state.py-30);
   ctx.lineTo(n.x+n.w/2,n.y+n.h/2);
-  ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+  ctx.stroke();ctx.setLineDash([]);
 }
+
+// 繪製大型闢謠現場 (Tug of War 介面)
+function drawTugOfWar(){
+  if(state.phase!=='tugofwar')return;
+  
+  // 暗化背景
+  ctx.fillStyle='rgba(5,5,15,0.85)';
+  ctx.fillRect(0,0,W,H);
+  
+  // 繪製主角 (左側) 與內容農場 (右側)
+  drawPlayerSprite(180, GROUND, 1, false, state.ptick, 1.8, 1.8);
+  
+  ctx.save();
+  ctx.translate(500, GROUND);
+  ctx.scale(-1.8, 1.8);
+  ctx.fillStyle='#ff0055';ctx.fillRect(-8,-26,16,26); // 農場
+  ctx.fillStyle='#f5c896';ctx.fillRect(-6,-36,12,10);
+  ctx.fillStyle='#000';ctx.fillRect(-4,-31,2,2);ctx.fillRect(2,-31,2,2);
+  ctx.restore();
+  
+  // 繪製中央推擠進度條
+  const barX = W/2 - 150, barY = 100, barW = 300, barH = 20;
+  ctx.fillStyle='#222';
+  ctx.fillRect(barX,barY,barW,barH);
+  
+  // 綠色(事實)與紅色(謠言)拉鋸
+  const midX = barX + barW * (state.tugProgress / 100);
+  ctx.fillStyle='#00ff88';ctx.fillRect(barX,barY,midX-barX,barH);
+  ctx.fillStyle='#ff0055';ctx.fillRect(midX,barY,barX+barW-midX,barH);
+  
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;
+  ctx.strokeRect(barX,barY,barW,barH);
+  
+  // 指標
+  ctx.fillStyle='#fff';
+  ctx.beginPath();
+  ctx.moveTo(midX,barY-4);ctx.lineTo(midX-6,barY-12);ctx.lineTo(midX+6,barY-12);
+  ctx.closePath();ctx.fill();
+  
+  // 文字提示
+  ctx.font=`bold 14px 'Noto Sans TC',sans-serif`;
+  ctx.fillStyle='#00f0ff';ctx.textAlign='center';
+  ctx.fillText('⚡ 大型闢謠現場：數據 vs 煽情標題 ⚡',W/2,60);
+  ctx.font=`bold 12px 'Noto Sans TC',sans-serif`;
+  ctx.fillStyle='#fff';
+  ctx.fillText('🔥 瘋狂連點滑鼠左鍵發射事實與證據！',W/2,160);
+}
+
+// 繪製多元結局圖案與結算頁
+function drawEnding(){
+  if(state.phase!=='gameover')return;
+  ctx.fillStyle='#02020a';ctx.fillRect(0,0,W,H);
+  
+  const cx=W/2, cy=H/2-30;
+  
+  if(state.ending==='clear'){
+    // 完美結局：理智寶座
+    // 繪製黃金寶座
+    ctx.fillStyle='#ffd700';ctx.fillRect(cx-25,cy,50,40);
+    ctx.fillRect(cx-30,cy-30,10,60);ctx.fillRect(cx+20,cy-30,10,60);
+    // 繪製主角坐姿
+    drawPlayerSprite(cx, cy+18, 1, false, state.ptick, 1.2, 1.2);
+    // 畫皇冠 👑
+    ctx.fillStyle='#ffd700';ctx.fillRect(cx-6,cy-60,12,4);
+    ctx.fillRect(cx-4,cy-63,2,3);ctx.fillRect(cx+2,cy-63,2,3);
+    
+    // 圍繞綠色粉絲
+    for(let i=0;i<4;i++){
+      const fx = cx - 60 + i*40;
+      ctx.fillStyle='#2ecc71';ctx.fillRect(fx,-10+cy+25,8,15);
+      ctx.fillStyle='#f5c896';ctx.fillRect(fx+1,-17+cy+25,6,7);
+    }
+  } else if(state.ending==='normal'){
+    // 平凡結局：同溫層小屋
+    ctx.fillStyle='#8e44ad';ctx.fillRect(cx-70,cy-40,140,80); // 紫色溫馨牆
+    ctx.fillStyle='#e67e22';ctx.fillRect(cx-30,cy+20,60,20); // 書桌
+    // 主角看著筆電
+    drawPlayerSprite(cx-10, cy+20, 1, false, state.ptick, 1.0, 1.0);
+    ctx.fillStyle='#00f0ff';ctx.fillRect(cx+10,cy+10,12,8); // 筆電亮光
+  } else if(state.ending==='brainwash'){
+    // 被洗腦結局：外星人倒立
+    ctx.save();
+    // 倒立的主角
+    drawPlayerSprite(cx, cy, 1, true, state.ptick, 1.2, -1.2);
+    // 外星飛碟 🛸
+    ctx.fillStyle='#95a5a6';
+    ctx.beginPath();ctx.ellipse(cx,cy-50,30,8,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#f1c40f';
+    ctx.beginPath();ctx.arc(cx,cy-50,6,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  } else {
+    // 冤魂結局：Deepfake 幻影附身
+    // 主角
+    drawPlayerSprite(cx-20, cy+20, 1, false, ptick=0, 1.2, 1.2);
+    // 紅色幻影在身後
+    ctx.globalAlpha = 0.45;
+    drawPlayerSprite(cx+10, cy+15, 1, false, ptick=0, 1.2, 1.2);
+    ctx.globalAlpha = 1.0;
+  }
+}
+
 /* ═══════════════════════════════════════════════
    RENDER LOOP
    ═══════════════════════════════════════════════ */
 function render(){
-  drawBG();drawGround();
-  for(let e of state.enemies)drawCard(e);
+  if(state.phase==='gameover'){
+    drawEnding();
+    return;
+  }
+  drawBG();
+  drawGround();
+  
+  // 繪製所有實體
+  for(let e of state.netizens){
+    if(e.type==='card') drawCard(e);
+    else drawNetizenSprite(e);
+  }
+  
+  drawProjectiles();
+  drawBoss();
   drawPlayer();
-  drawBlastEffect();drawParticles();drawTargetLine();
+  drawBlastEffect();
+  drawParticles();
+  drawTargetLine();
+  
+  // 覆蓋拉鋸戰介面
+  drawTugOfWar();
 }
+
 let lastTime=0;
 function loop(ts){
-  if(ts-lastTime>=16){update();render();lastTime=ts;}
+  if(ts-lastTime>=16.6){update();render();lastTime=ts;}
   requestAnimationFrame(loop);
 }
+
 /* ═══════════════════════════════════════════════
-   INPUT
+   INPUTS
    ═══════════════════════════════════════════════ */
 document.addEventListener('keydown',e=>{
-  if(state.phase!=='playing')return;
+  if(state.phase==='menu'||state.phase==='gameover')return;
   state.keys[e.key.toLowerCase()]=true;
   if(e.key===' ')e.preventDefault();
 });
 document.addEventListener('keyup',e=>{state.keys[e.key.toLowerCase()]=false;});
+
 canvas.addEventListener('mousedown',e=>{
-  if(state.phase!=='playing')return;
-  if(state.blasting){state.blastClicks++;return;}
-  state.mouseDown=true;
+  if(state.phase==='menu'||state.phase==='gameover')return;
+  
   const r=canvas.getBoundingClientRect();
   state.mx=(e.clientX-r.left)*W/r.width;
   state.my=(e.clientY-r.top)*H/r.height;
+  state.mouseDown=true;
+
+  // 1. 爆擊模式點擊
+  if(state.blasting){
+    state.blastClicks++;
+    sfxBlast();
+    for(let i=0;i<6;i++)spawnParticle(state.mx,state.my);
+    return;
+  }
+  
+  // 2. 拉鋸戰點擊
+  if(state.phase==='tugofwar'){
+    state.tugProgress = Math.min(state.tugProgress+4, 100);
+    sfxTugClick();
+    spawnParticle(180, GROUND-30, '#00ff88', 5, -2);
+    if(state.tugProgress >= 100 && state.tugTarget){
+      // 成功打敗內容農場，感化全場網民
+      state.phase = 'playing';
+      state.score += 500;
+      sfxLevelUp();
+      showMsg('🎉 成功擊破內容農場！網民全數覺醒！','#00ff88',2000);
+      
+      // 網民感化
+      for(let n of state.netizens){
+        if(n.type==='netizen'&&n.state==='neutral'){
+          n.state='saved';
+          state.followers++;
+        }
+      }
+      // 刪除該內容農場
+      state.netizens = state.netizens.filter(n=>n.id!==state.tugTarget.id);
+      state.tugTarget = null;
+      updateHUD();
+    }
+    return;
+  }
+
+  // 3. Boss 點擊傷害
+  if(state.phase==='boss'){
+    const n = findNearest();
+    if(n && n.type==='boss'){
+      state.bossHp = Math.max(state.bossHp - 1.5, 0);
+      sfxBlast();
+      spawnParticle(state.mx, state.my, '#ffff00', -3, -1);
+      if(state.bossHp <= 0){
+        triggerGameOver();
+      }
+      return;
+    }
+  }
+
+  // 4. 點擊內容農場介入拉鋸戰
+  if(state.phase==='playing'){
+    const n = findNearest();
+    if(n && n.type==='farm'){
+      state.phase = 'tugofwar';
+      state.tugTarget = n;
+      state.tugProgress = 45;
+      showMsg('⚔️ 進入闢謠拉鋸戰！快速點按滑鼠！','#ff0055',1800);
+      sfxCharge();
+      return;
+    }
+  }
 });
+
 canvas.addEventListener('mouseup',()=>{
   state.mouseDown=false;
-  if(!state.blasting){state.charging=false;state.chargeTarget=null;state.chargeAmt=0;}
+  if(!state.blasting){
+    state.charging=false;
+    state.chargeTarget=null;
+    state.chargeAmt=0;
+  }
 });
+
 canvas.addEventListener('mousemove',e=>{
   const r=canvas.getBoundingClientRect();
   state.mx=(e.clientX-r.left)*W/r.width;
   state.my=(e.clientY-r.top)*H/r.height;
 });
+
+// MCQ 答題面板事件
 document.querySelectorAll('.jopt').forEach(btn=>{
   btn.addEventListener('click',()=>{
     if(!state.judging||!state.judgeTarget)return;
@@ -771,8 +1277,10 @@ document.querySelectorAll('.jopt').forEach(btn=>{
     }
   });
 });
+
 document.getElementById('startBtn').addEventListener('click',()=>{getAC();initGame();});
 requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
