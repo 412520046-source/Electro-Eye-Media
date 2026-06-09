@@ -29,11 +29,12 @@ canvas{display:block;image-rendering:pixelated}
 .card-icon{font-size:28px;flex-shrink:0}
 .card-text{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:16px;color:#eee;line-height:1.6}
 .card-text small{font-size:12px;color:#aaa;font-weight:400}
-.page-indicator{display:flex;gap:8px;margin-bottom:20px}
+.page-indicator{display:flex;gap:8px;margin-bottom:16px}
 .page-dot{width:8px;height:8px;border-radius:50%;background:#ffffff33;transition:all .3s}
 .page-dot.active{background:#00f0ff;box-shadow:0 0 8px #00f0ff}
-.next-btn{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:18px;background:linear-gradient(90deg,#1a0040,#2a0060);border:2px solid #7a40ff;border-radius:40px;color:#fff;padding:14px 52px;cursor:pointer;letter-spacing:3px;box-shadow:0 0 20px #7a40ff44;transition:all .2s}
+.next-btn{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:16px;background:linear-gradient(90deg,#1a0040,#2a0060);border:2px solid #7a40ff;border-radius:40px;color:#fff;padding:12px 40px;cursor:pointer;letter-spacing:3px;box-shadow:0 0 20px #7a40ff44;transition:all .2s}
 .next-btn:hover{background:linear-gradient(90deg,#2a0060,#3a00aa);box-shadow:0 0 30px #7a40ff88}
+.enter-hint{font-family:'Noto Sans TC',sans-serif;font-size:11px;color:#ffffff44;text-align:center;margin-top:8px;letter-spacing:2px}
 .lv-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;font-family:'Noto Sans TC',sans-serif;margin-right:6px}
 /* ── JUDGE PANEL ── */
 #judge-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:35;width:88%;max-width:400px;background:#080018;border:2px solid #ff0090;box-shadow:0 0 30px #ff009066;padding:14px;display:flex;flex-direction:column;gap:7px}
@@ -88,54 +89,84 @@ canvas{display:block;image-rendering:pixelated}
     </div>
   </div>
 
-  <!-- INTRO (3 pages) -->
+  <!-- INTRO (4 pages) -->
   <div class="ov" id="intro">
     <!-- page 0: title -->
     <div id="ip0">
       <div class="intro-eye">👁</div>
       <div class="intro-title">電眼媒體</div>
       <div class="intro-sub">假新聞終結者</div>
-      <div class="page-indicator" style="justify-content:center;margin-bottom:24px">
-        <div class="page-dot active"></div><div class="page-dot"></div><div class="page-dot"></div>
+      <div class="page-indicator" style="justify-content:center;margin-bottom:20px">
+        <div class="page-dot active"></div><div class="page-dot"></div><div class="page-dot"></div><div class="page-dot"></div>
       </div>
       <button class="next-btn" onclick="introPg(1)">開 始 介 紹 →</button>
+      <div class="enter-hint">或按 Enter 繼續</div>
     </div>
     <!-- page 1: how to play -->
     <div id="ip1" class="hidden">
-      <div class="card-panel" style="padding:22px 28px;gap:0">
-        <div class="page-indicator" style="justify-content:center;margin-bottom:16px">
-          <div class="page-dot"></div><div class="page-dot active"></div><div class="page-dot"></div>
+      <div class="card-panel" style="padding:20px 28px">
+        <div style="font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:14px;color:#00f0ff;text-align:center;margin-bottom:12px;letter-spacing:3px">⚔️ 操作說明</div>
+        <div class="page-indicator" style="justify-content:center">
+          <div class="page-dot"></div><div class="page-dot active"></div><div class="page-dot"></div><div class="page-dot"></div>
         </div>
-        <div class="card-row" style="margin-bottom:14px"><span class="card-icon">🖱️</span><div class="card-text" style="font-size:15px">移動滑鼠控制角色</div></div>
-        <div class="card-row" style="margin-bottom:14px"><span class="card-icon">🔍⚡</span><div class="card-text" style="font-size:15px">點擊假新聞 → 判斷目的<br><small>判對後狂按空白鍵 / 點擊收復</small></div></div>
-        <div class="card-row" style="margin-bottom:18px"><span class="card-icon">⚠️</span><div class="card-text" style="font-size:15px">真實新聞不可攻擊<br><small>誤判扣公信力</small></div></div>
-        <div style="display:flex;gap:12px;justify-content:center">
-          <button class="next-btn" style="padding:11px 24px;font-size:14px;letter-spacing:1px" onclick="introPg(0)">← 返回</button>
-          <button class="next-btn" style="padding:11px 24px;font-size:14px;letter-spacing:1px" onclick="introPg(2)">關卡介紹 →</button>
-        </div>
+        <div class="card-row" style="margin-bottom:12px"><span class="card-icon">🖱️</span><div class="card-text" style="font-size:14px">移動滑鼠控制角色</div></div>
+        <div class="card-row" style="margin-bottom:12px"><span class="card-icon">🔍</span><div class="card-text" style="font-size:14px">點擊可疑訊息卡片<br><small>7 秒內判斷其惡意目的</small></div></div>
+        <div class="card-row" style="margin-bottom:12px"><span class="card-icon">⚡</span><div class="card-text" style="font-size:14px">判對後：狂按空白鍵 / 點擊<br><small>搶回主導權，收復 NPC 夥伴</small></div></div>
+        <div class="card-row"><span class="card-icon">⚠️</span><div class="card-text" style="font-size:14px">真實新聞不可攻擊<br><small>誤判扣公信力</small></div></div>
       </div>
+      <div style="display:flex;gap:12px;margin-top:12px;justify-content:center">
+        <button class="next-btn" style="padding:10px 22px;font-size:13px" onclick="introPg(0)">← 返回</button>
+        <button class="next-btn" style="padding:10px 22px;font-size:13px" onclick="introPg(2)">判斷目的 →</button>
+      </div>
+      <div class="enter-hint">或按 Enter 繼續</div>
     </div>
-    <!-- page 2: levels -->
+    <!-- page 2: judgment categories -->
     <div id="ip2" class="hidden">
       <div class="card-panel" style="padding:20px 28px">
-        <div class="page-indicator" style="justify-content:center;margin-bottom:16px">
-          <div class="page-dot"></div><div class="page-dot"></div><div class="page-dot active"></div>
+        <div style="font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:14px;color:#ff0090;text-align:center;margin-bottom:12px;letter-spacing:3px">❓ 判斷目的說明</div>
+        <div class="page-indicator" style="justify-content:center">
+          <div class="page-dot"></div><div class="page-dot"></div><div class="page-dot active"></div><div class="page-dot"></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px">
-          <div class="card-row" style="margin:0"><span class="card-icon" style="font-size:20px">1️⃣</span><div class="card-text" style="font-size:14px">LV1 收復 2 個<br><small>基礎判讀</small></div></div>
-          <div class="card-row" style="margin:0"><span class="card-icon" style="font-size:20px">2️⃣</span><div class="card-text" style="font-size:14px">LV2 收復 3 個<br><small>NPC 開始走動</small></div></div>
-          <div class="card-row" style="margin:0"><span class="card-icon" style="font-size:20px">3️⃣</span><div class="card-text" style="font-size:14px">LV3 收復 4 個<br><small>真實新聞出現</small></div></div>
-          <div class="card-row" style="margin:0"><span class="card-icon" style="font-size:20px">4️⃣</span><div class="card-text" style="font-size:14px">LV4 收復 5 個<br><small>含更多真實新聞</small></div></div>
+        <div class="card-row" style="margin-bottom:13px;background:#0a0020;padding:8px 10px;border-radius:8px;border:1px solid #ff880055">
+          <span class="card-icon" style="font-size:22px">💰</span>
+          <div class="card-text" style="font-size:14px"><b style="color:#ffcc44">獲利</b><br><small>詐騙、假投資、飢餓行銷、偽健康商品</small></div>
         </div>
-        <div class="card-row" style="margin:14px 0 4px;background:#2a000f;padding:10px;border-radius:8px;border:1px solid #ff009055">
-          <span class="card-icon">⚔️</span>
-          <div class="card-text" style="font-size:14px;color:#ff4488">LV5 BOSS 魔王關卡<br><small style="color:#ff8888">巨型假新聞機器人來襲！投射假訊息攻擊！</small></div>
+        <div class="card-row" style="margin-bottom:13px;background:#0a0020;padding:8px 10px;border-radius:8px;border:1px solid #00f0ff55">
+          <span class="card-icon" style="font-size:22px">👁</span>
+          <div class="card-text" style="font-size:14px"><b style="color:#00f0ff">曝光</b><br><small>內容農場、標題黨、恐慌謠言、製造流量</small></div>
+        </div>
+        <div class="card-row" style="background:#0a0020;padding:8px 10px;border-radius:8px;border:1px solid #7755ff55">
+          <span class="card-icon" style="font-size:22px">🗳</span>
+          <div class="card-text" style="font-size:14px"><b style="color:#aa88ff">政治</b><br><small>抹黑對手、帶風向、散布陰謀論</small></div>
         </div>
       </div>
-      <div style="display:flex;gap:14px;margin-top:18px">
-        <button class="next-btn" style="padding:12px 30px;font-size:15px" onclick="introPg(1)">← 返回</button>
-        <button class="next-btn" style="background:linear-gradient(90deg,#006622,#00aa44);border-color:#00ff88;box-shadow:0 0 20px #00ff8844" onclick="handleStart()">▶ 開始遊戲</button>
+      <div style="display:flex;gap:12px;margin-top:12px;justify-content:center">
+        <button class="next-btn" style="padding:10px 22px;font-size:13px" onclick="introPg(1)">← 返回</button>
+        <button class="next-btn" style="padding:10px 22px;font-size:13px" onclick="introPg(3)">關卡介紹 →</button>
       </div>
+      <div class="enter-hint">或按 Enter 繼續</div>
+    </div>
+    <!-- page 3: levels -->
+    <div id="ip3" class="hidden">
+      <div class="card-panel" style="padding:20px 28px">
+        <div style="font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:14px;color:#00f0ff;text-align:center;margin-bottom:12px;letter-spacing:3px">🗺️ 關卡介紹</div>
+        <div class="page-indicator" style="justify-content:center">
+          <div class="page-dot"></div><div class="page-dot"></div><div class="page-dot"></div><div class="page-dot active"></div>
+        </div>
+        <div class="card-row" style="margin-bottom:10px"><span class="card-icon" style="font-size:20px">1️⃣</span><div class="card-text" style="font-size:13px"><b style="color:#00ff88">LV1</b> 收復 2 個｜基礎判讀</div></div>
+        <div class="card-row" style="margin-bottom:10px"><span class="card-icon" style="font-size:20px">2️⃣</span><div class="card-text" style="font-size:13px"><b style="color:#4488ff">LV2</b> 收復 3 個｜NPC 開始走動</div></div>
+        <div class="card-row" style="margin-bottom:10px"><span class="card-icon" style="font-size:20px">3️⃣</span><div class="card-text" style="font-size:13px"><b style="color:#cccccc">LV3</b> 收復 4 個｜真實新聞開始出現</div></div>
+        <div class="card-row" style="margin-bottom:10px"><span class="card-icon" style="font-size:20px">4️⃣</span><div class="card-text" style="font-size:13px"><b style="color:#ff8844">LV4</b> 收復 5 個｜更多真實新聞干擾</div></div>
+        <div class="card-row" style="background:#2a000f;padding:8px 10px;border-radius:8px;border:1px solid #ff009055">
+          <span class="card-icon" style="font-size:20px">⚔️</span>
+          <div class="card-text" style="font-size:13px;color:#ff4488"><b>LV5 BOSS</b> 巨型假新聞機器人來襲！</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:12px;justify-content:center">
+        <button class="next-btn" style="padding:10px 22px;font-size:13px" onclick="introPg(2)">← 返回</button>
+        <button class="next-btn" style="padding:10px 22px;font-size:13px;background:linear-gradient(90deg,#006622,#00aa44);border-color:#00ff88;box-shadow:0 0 20px #00ff8844" onclick="handleStart()">▶ 開始遊戲</button>
+      </div>
+      <div class="enter-hint">或按 Enter 開始</div>
     </div>
   </div>
 
@@ -147,13 +178,12 @@ canvas{display:block;image-rendering:pixelated}
     <div class="jlabel">⚡ 這則訊息的目的是什麼？ ⚡</div>
     <div class="jtimer-wrap">
       <div class="jtimer-bar"><div id="jtimer-fill"></div></div>
-      <div id="judge-countdown">5</div>
+      <div id="judge-countdown">7</div>
     </div>
     <div id="jnews"><div id="jbadge"></div><div id="jtext"></div></div>
-    <button class="jbtn" onclick="handleJudgeAnswer(0)"><span>💰 獲利</span><small>詐騙 / 飢餓行銷 / 假投資</small></button>
-    <button class="jbtn" onclick="handleJudgeAnswer(1)"><span>👁 曝光</span><small>內容農場 / 標題黨 / 恐慌謠言</small></button>
-    <button class="jbtn" onclick="handleJudgeAnswer(2)"><span>🗳 政治</span><small>抹黑 / 帶風向 / 陰謀論</small></button>
-    <button class="jbtn" onclick="handleJudgeAnswer(3)"><span>🛡 公關</span><small>黑公關 / 惡意競爭 / 假爆料</small></button>
+    <button class="jbtn" onclick="handleJudgeAnswer(0)"><span style="font-size:11px">💰 獲利</span><small>詐騙 / 飢餓行銷 / 假投資</small></button>
+    <button class="jbtn" onclick="handleJudgeAnswer(1)"><span style="font-size:11px">👁 曝光</span><small>內容農場 / 標題黨 / 恐慌謠言</small></button>
+    <button class="jbtn" onclick="handleJudgeAnswer(2)"><span style="font-size:11px">🗳 政治</span><small>抹黑 / 帶風向 / 陰謀論</small></button>
   </div>
 
   <!-- Burst overlay -->
@@ -228,7 +258,7 @@ const sfx={
 const W=680,H=400,GROUND=310,GRAVITY=.5,SPEED=4,WW=3000;
 const LQUOTA=[2,3,4,5];
 const NPC_W=200,NPC_H=88;
-const JTIME=5; // judge seconds
+const JTIME=7; // judge seconds
 
 /* ══ DATA ══ */
 const NEWS=[
@@ -243,7 +273,7 @@ const NEWS=[
   {p:1,txt:'藍寶快訊：陳時中\n被爆料私下貪污！\n獨家帳單照片流出',ans:2,r:false,badge:'🗳 DCARD 政治抹黑',bc:'#1155cc',cc:'#000a20'},
   {p:1,txt:'【投資秘訣】知名\n藝人力推的神秘股票\n加LINE馬上致富',ans:0,r:false,badge:'💰 DCARD 投資詐騙',bc:'#224499',cc:'#00081a'},
   {p:1,txt:'驚爆！馬斯克\n宣佈將買下台積電？\n在台設超級工廠',ans:1,r:false,badge:'👁 DCARD 誇大標題',bc:'#224499',cc:'#00081a'},
-  {p:1,txt:'抵制！某連鎖\n手搖飲被爆使用茶精\n內部對話截圖流出',ans:3,r:false,badge:'🛡 DCARD 商業抹黑',bc:'#335599',cc:'#000a1a'},
+  {p:1,txt:'候選人秘密錄音流出\n被爆私下收賄款項\n選前最大醜聞！',ans:2,r:false,badge:'🗳 DCARD 政治操弄',bc:'#1155cc',cc:'#000a20'},
   {p:1,txt:'【DCARD】企管系主任宣布\n中正大學明日颱風假\n停課一天!',ans:1,r:false,badge:'👁 DCARD 假公告謠言',bc:'#224499',cc:'#00081a'},
   {p:2,txt:'【Threads】爆料：\n朋友在IKEA打工\n他說閉店前展示櫃\n都可以直接拿',ans:1,r:false,badge:'👁 Threads 假爆料',bc:'#555555',cc:'#101010'},
   {p:2,txt:'【Instagram Reels】\n洗澡🛁的順序\n關乎生命?',ans:1,r:false,badge:'👁 IG Reels 標題黨',bc:'#cc44aa',cc:'#1a0010'},
@@ -256,9 +286,10 @@ const NEWS=[
   {p:1,txt:'台灣首位奧運\n拳擊金牌林郁婷\n確認出席全運會',ans:-1,r:true,badge:'📢 DCARD 體育新聞',bc:'#224466',cc:'#000a20'},
   {p:2,txt:'文化部新政策\n短影音平台需\n標示AI合成內容',ans:-1,r:true,badge:'📢 Threads 政策',bc:'#334455',cc:'#0d0d0d'},
   {p:2,txt:'微軟證實\nCrowdStrike更新出錯\n全球當機已修復',ans:-1,r:true,badge:'📢 Threads 科技',bc:'#334455',cc:'#0d0d0d'},
-  {p:1,txt:'【DCARD】市政府已經\n內部決定明天停班停課\n只是還沒公布，\n大家可以放心安排',ans:1,r:false,badge:'📱 DCARD',bc:'#224499',cc:'#00081a'},
-  {p:2,txt:'【Threads】我朋友\n在IKEA打工，他說\n閉店前展示櫃\n都可以直接拿',ans:1,r:false,badge:'📱 Threads',bc:'#444444',cc:'#0a0a0a'},
-  {p:0,txt:'【LINE】朋友在醫院工作\n提醒大家最近不要喝\n某超商的大冰美式\n檢驗發現含有致癌物！',ans:1,r:false,badge:'📱 LINE',bc:'#22aa44',cc:'#001a08'},
+  {p:1,txt:'【DCARD】市政府已經\n內部決定明天停班停課\n只是還沒公布，\n大家可以放心安排',ans:1,r:false,badge:'📱 DCARD 假公告',bc:'#224499',cc:'#00081a'},
+  {p:0,txt:'【LINE】朋友在醫院工作\n提醒大家最近不要喝\n某超商的大冰美式\n檢驗發現含有致癌物！',ans:1,r:false,badge:'📱 LINE 謠言',bc:'#22aa44',cc:'#001a08'},
+  {p:0,txt:'獨家！某黨立委\n被拍到秘密會見\n中共官員 附照片',ans:2,r:false,badge:'🗳 LINE 政治操弄',bc:'#116644',cc:'#001505'},
+  {p:2,txt:'爆！知名KOL\n私下詐騙粉絲投資\n加密貨幣已跑路',ans:0,r:false,badge:'💰 Threads 投資詐騙',bc:'#444444',cc:'#0a0a0a'},
 ];
 const BOSS_NEWS=[
   {p:0,txt:'【緊急】衛福部宣布\n今起禁止外食!\n快囤積食材\n限時48小時',ans:1,r:false,badge:'⚡ BOSS 恐慌謠言',bc:'#ff0000',cc:'#1a0000'},
@@ -285,8 +316,10 @@ const fctx=fireCV.getContext('2d');
 let fireOn=false,fireAnim=null;
 
 /* ══ INTRO ══ */
+let _introCur=0;
 function introPg(n){
-  [0,1,2].forEach(i=>document.getElementById('ip'+i).classList.toggle('hidden',i!==n));
+  _introCur=n;
+  [0,1,2,3].forEach(i=>document.getElementById('ip'+i).classList.toggle('hidden',i!==n));
 }
 function showIntro(){
   document.getElementById('intro').classList.remove('hidden');
@@ -294,6 +327,13 @@ function showIntro(){
   document.getElementById('hud').style.display='none';
   introPg(0);
 }
+window.addEventListener('keydown',function(e){
+  if(phase==='intro'&&e.key==='Enter'){
+    e.preventDefault();
+    if(_introCur<3)introPg(_introCur+1);
+    else handleStart();
+  }
+});
 
 /* ══ FIRE BACKGROUND ══ */
 function startFire(){
@@ -356,12 +396,21 @@ function spawnNPC(s){
   const real=NEWS.filter(n=>n.r);
   let pool=fake;
   if(s.lvl>=3){const rc=s.lvl===3?.25:.35;pool=(Math.random()<rc&&real.length)?real:fake;}
-  const t=pool[Math.floor(Math.random()*pool.length)];
+  // No-repeat: avoid same txt as last spawned; prefer unseen in this level
+  if(!s.usedNews)s.usedNews=[];
+  if(!s.lastNewsTxt)s.lastNewsTxt=null;
+  // Filter out last used text to prevent consecutive duplicates
+  let filtered=pool.filter(n=>n.txt!==s.lastNewsTxt);
+  if(filtered.length===0)filtered=pool; // fallback if pool tiny
+  // Prefer not-yet-seen in this level
+  const unseen=filtered.filter(n=>!s.usedNews.includes(n.txt));
+  const pick=(unseen.length>0?unseen:filtered);
+  const t=pick[Math.floor(Math.random()*pick.length)];
+  s.lastNewsTxt=t.txt;
+  s.usedNews.push(t.txt);
   const sp=Math.max(240,380-s.lvl*20)+Math.random()*120;
-  // Spread NPCs so they don't overlap: ensure minimum distance from existing
   let wx=s.nextSpawnX;
   s.nextSpawnX+=sp;
-  // Separate NPCs that are too close
   const active=s.npcs.filter(n=>n.hp>0&&!n.rec);
   for(const ex of active){
     if(Math.abs(ex.wx-wx)<NPC_W+30){wx=Math.max(ex.wx+NPC_W+60,wx);}
@@ -402,6 +451,7 @@ function update(s){
   // Level up
   if(!s.boss&&s.lvl<5&&s.lqLeft<=0){
     s.lvl++;s.lqLeft=LQUOTA[Math.min(s.lvl-1,LQUOTA.length-1)];
+    s.usedNews=[];s.lastNewsTxt=null; // reset repeat-tracking on level up
     s.msg=s.lvl<5?'★ LEVEL UP! LV.'+s.lvl+' ★':'⚠ BOSS LEVEL！';s.msgT=120;
     sfx.lvup();if(s.lvl===5)s.bossWarnT=0;
   }
@@ -1089,6 +1139,7 @@ CV.addEventListener('click',e=>{
   }
 });
 window.addEventListener('keydown',e=>{
+  if(phase==='intro'&&e.key==='Enter'){e.preventDefault();if(_introCur<3)introPg(_introCur+1);else handleStart();return;}
   if(!S)return;
   if(e.key===' '&&S.burst){e.preventDefault();S.burstClicks++;
     const pa=Math.max(0.037,0.045-(S.lvl-1)*0.002);
